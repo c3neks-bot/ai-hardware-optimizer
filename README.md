@@ -6,6 +6,17 @@ Will a local LLM fit on your GPU? Estimate the memory needed for GGUF weights, t
 
 [Model finder](https://akateshi.gitverse.site/ai-hardware-optimizer/en-models.html) · [GGUF VRAM calculator](https://akateshi.gitverse.site/ai-hardware-optimizer/en-vram.html) · [Windows setup](https://akateshi.gitverse.site/ai-hardware-optimizer/en-windows.html) · [Benchmark guides](https://akateshi.gitverse.site/ai-hardware-optimizer/en-guides.html)
 
+## Install with Scoop
+
+The project maintains its own [Scoop bucket](./bucket/ai-hardware-optimizer.json). If you already use Scoop on Windows x64, run these commands in PowerShell.
+
+```powershell
+scoop bucket add aho https://github.com/c3neks-bot/ai-hardware-optimizer
+scoop install aho/ai-hardware-optimizer
+```
+
+Open **AI Hardware Optimizer** from the Start menu. This installs the same unsigned English beta as the direct download. Scoop checks the archive against the SHA-256 in the manifest. The app needs .NET Framework 4.8. Use `scoop uninstall ai-hardware-optimizer` to remove it.
+
 ## Run a benchmark
 
 1. Check the ZIP with `Get-FileHash AI-Hardware-Optimizer-0.5.1-beta-win-x64-en.zip`. The unsigned beta runs on Windows 10 and 11 x64 with .NET Framework 4.8. Keep Windows security protections enabled.
@@ -19,7 +30,7 @@ Will a local LLM fit on your GPU? Estimate the memory needed for GGUF weights, t
 
 On one RTX 4060, Qwen3 14B Q4_K_M needed a split between CPU and GPU. With 27 requested GPU layers and a batch of 256 in Ollama, the retest went from 12.70 to 13.11 tokens per second. That saves about 2.46 seconds per 1,000 output tokens at a constant rate. We found no repeatable gain for Qwen3 4B. Results depend on available memory, model, runtime and workload.
 
-The app includes no models or engines. It uses local endpoints and does not upload your reports. The repository distributes the free app and documentation. Download the named ZIP under **Assets** for the program.
+The app includes no models or engines. It uses local endpoints and does not upload your reports. The repository distributes the free app, documentation, a Scoop manifest and a [PAD file for download catalogs](./ai-hardware-optimizer.xml). Download the named ZIP under **Assets** for the program.
 
 ## Explore the measurements
 

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XML_DIZ_INFO>
+  <MASTER_PAD_VERSION_INFO>
+    <MASTER_PAD_VERSION>3.11</MASTER_PAD_VERSION>
+    <MASTER_PAD_EDITOR>AI Hardware Optimizer release metadata</MASTER_PAD_EDITOR>
+    <MASTER_PAD_INFO>Portable Application Description</MASTER_PAD_INFO>
+  </MASTER_PAD_VERSION_INFO>
+  <Company_Info>
+    <Company_Name>c3neks-bot</Company_Name>
+    <Company_WebSite_URL>https://akateshi.gitverse.site/ai-hardware-optimizer/en-index.html</Company_WebSite_URL>
+    <Contact_Info/>
+    <Support_Info/>
+  </Company_Info>
+  <Program_Info>
+    <Program_Name>AI Hardware Optimizer</Program_Name>
+    <Program_Version>0.5.1</Program_Version>
+    <Program_Release_Month>12</Program_Release_Month>
+    <Program_Release_Day>29</Program_Release_Day>
+    <Program_Release_Year>2026</Program_Release_Year>
+    <Program_Type>Freeware</Program_Type>
+    <Program_Release_Status>Beta</Program_Release_Status>
+    <Program_Install_Support>No Install Support</Program_Install_Support>
+    <Program_OS_Support>Windows 10,Windows 11</Program_OS_Support>
+    <Program_Language>English</Program_Language>
+    <Program_Change_Info>English interface, reports and setup guide for the portable Windows beta.</Program_Change_Info>
+    <Program_Specific_Category>Utilities</Program_Specific_Category>
+    <Program_Category_Class>System Utilities::Benchmarking</Program_Category_Class>
+    <Program_Categories>GPU benchmarking,Memory calculators,Local language models</Program_Categories>
+    <Program_System_Requirements>Windows 10 or 11 x64, .NET Framework 4.8. Live tests need an idle local Ollama or LM Studio server and an installed model.</Program_System_Requirements>
+    <Program_Cost_Dollars>0.00</Program_Cost_Dollars>
+    <Expire_Info><Has_Expire_Info>N</Has_Expire_Info></Expire_Info>
+  </Program_Info>
+  <File_Info>
+    <File_Size_Bytes>63718</File_Size_Bytes>
+    <File_Size_K>62</File_Size_K>
+    <File_Size_MB>0.06</File_Size_MB>
+  </File_Info>
+  <Program_Descriptions>
+    <English>
+      <Keywords>Ollama,LM Studio,GGUF,VRAM,LLM,GPU,benchmark,NVIDIA,Windows</Keywords>
+      <Char_Desc_45>Test local LLM speed and estimate VRAM</Char_Desc_45>
+      <Char_Desc_80>Check GGUF memory use and benchmark local models in Ollama or LM Studio.</Char_Desc_80>
+      <Char_Desc_250>Free portable Windows x64 beta. Estimate VRAM for local language models, compare quantization and context sizes, and repeat generation benchmarks with Ollama or LM Studio. English interface. Unsigned executable.</Char_Desc_250>
+      <Char_Desc_450>Find out how much VRAM a GGUF model needs with different context lengths. Test local generation speed in Ollama or LM Studio. Each setting gets a warm-up and three readings. The app retests the best candidate and the baseline to check for a repeatable gain. Save a plain text report. This free English beta runs on Windows 10 and 11 x64 without installation. It is unsigned. Models and engines are separate.</Char_Desc_450>
+      <Char_Desc_2000>AI Hardware Optimizer estimates memory for GGUF weights, the KV cache, runtime buffers and other apps. Compare models on a Windows PC before loading them. The memory and speed calculators work without a running model server.
+
+For a live benchmark, start your local Ollama or LM Studio server, release any loaded models and select an installed model. The utility warms up each configuration and compares the median of three generations. It repeats both the fastest alternative and the default profile. A gain is not guaranteed. Saving a TXT report is optional. Profile changes are off by default.
+
+GPU layer tuning requires a single compatible NVIDIA card with NVML. LM Studio layer tuning also requires the lms command and a single GGUF in the default folder. Live tests can put a sustained load on the CPU and GPU. Save your work first.
+
+This is the English portable beta for Windows 10 and 11 x64 with .NET Framework 4.8. The archive includes the unsigned executable and README.txt. Verify the SHA-256 on the release page before extracting. No models or inference engines are bundled.</Char_Desc_2000>
+    </English>
+  </Program_Descriptions>
+  <Web_Info>
+    <Application_URLs>
+      <Application_Info_URL>https://akateshi.gitverse.site/ai-hardware-optimizer/en-windows.html</Application_Info_URL>
+      <Application_Screenshot_URL>https://raw.githubusercontent.com/c3neks-bot/ai-hardware-optimizer/main/auto-tune-en.png</Application_Screenshot_URL>
+      <Application_XML_File_URL>https://raw.githubusercontent.com/c3neks-bot/ai-hardware-optimizer/main/ai-hardware-optimizer.xml</Application_XML_File_URL>
+    </Application_URLs>
+    <Download_URLs>
+      <Primary_Download_URL>https://github.com/c3neks-bot/ai-hardware-optimizer/releases/download/v0.5.1-beta-en/AI-Hardware-Optimizer-0.5.1-beta-win-x64-en.zip</Primary_Download_URL>
+    </Download_URLs>
+  </Web_Info>
+  <Permissions>
+    <Distribution_Permissions>Please link to the original GitHub release. This listing does not grant permission to repackage the software.</Distribution_Permissions>
+  </Permissions>
+</XML_DIZ_INFO>
