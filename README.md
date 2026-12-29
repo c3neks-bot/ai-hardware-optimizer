@@ -4,6 +4,8 @@ Will a local LLM fit on your GPU? Estimate the memory needed for GGUF weights, t
 
 [Download the English beta for Windows x64](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/download/v0.5.1-beta-en/AI-Hardware-Optimizer-0.5.1-beta-win-x64-en.zip) · [Release notes and checksum](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/tag/v0.5.1-beta-en) · [Русская версия](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/tag/v0.5.0-beta)
 
+[Model finder](https://akateshi.gitverse.site/ai-hardware-optimizer/en-models.html) · [GGUF VRAM calculator](https://akateshi.gitverse.site/ai-hardware-optimizer/en-vram.html) · [Windows setup](https://akateshi.gitverse.site/ai-hardware-optimizer/en-windows.html) · [Benchmark guides](https://akateshi.gitverse.site/ai-hardware-optimizer/en-guides.html)
+
 ## Run a benchmark
 
 1. Check the ZIP with `Get-FileHash AI-Hardware-Optimizer-0.5.1-beta-win-x64-en.zip`. The unsigned beta runs on Windows 10 and 11 x64 with .NET Framework 4.8. Keep Windows security protections enabled.
@@ -18,6 +20,14 @@ Will a local LLM fit on your GPU? Estimate the memory needed for GGUF weights, t
 On one RTX 4060, Qwen3 14B Q4_K_M needed a split between CPU and GPU. With 27 requested GPU layers and a batch of 256 in Ollama, the retest went from 12.70 to 13.11 tokens per second. That saves about 2.46 seconds per 1,000 output tokens at a constant rate. We found no repeatable gain for Qwen3 4B. Results depend on available memory, model, runtime and workload.
 
 The app includes no models or engines. It uses local endpoints and does not upload your reports. The repository distributes the free app and documentation. Download the named ZIP under **Assets** for the program.
+
+## Explore the measurements
+
+- [How many LLMs fit in 8, 12, 16 and 24 GB?](https://akateshi.gitverse.site/ai-hardware-optimizer/en-vram-8-12-16-24.html) Change context length and open the matching model list.
+- [Running Qwen3 14B on an 8 GB RTX 4060](https://akateshi.gitverse.site/ai-hardware-optimizer/en-qwen3-14b-rtx-4060.html) See 60 readings from a separate manual tuning experiment.
+- [Qwen3 4B gained 2.63% with no software update](https://akateshi.gitverse.site/ai-hardware-optimizer/en-qwen3-4b-repeat.html) See how much the baseline moved.
+- [Did your local model slow down?](https://akateshi.gitverse.site/ai-hardware-optimizer/en-ollama-lm-studio-slower.html) Compare two sets of three readings in the browser.
+- [Would you use local retest history?](https://gitverse.ru/Akateshi/ai-hardware-optimizer/issues/1) The existing poll is in Russian. React with 👍 for a one-time ₽590 purchase per PC, 👀 if the free app is enough, 🎉 if you use another tool or 👎 if you have no use for it. Reactions are public. There are no preorders.
 
 ## Русская версия
 
