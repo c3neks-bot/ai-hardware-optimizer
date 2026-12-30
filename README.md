@@ -2,7 +2,7 @@
 
 Will a local LLM fit on your GPU? Estimate the memory needed for GGUF weights, the KV cache and other apps, then benchmark your installed model in **Ollama or LM Studio** on Windows.
 
-[Download the English beta for Windows x64](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/download/v0.5.1-beta-en/AI-Hardware-Optimizer-0.5.1-beta-win-x64-en.zip) · [Release notes and checksum](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/tag/v0.5.1-beta-en) · [Русская версия](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/tag/v0.5.0-beta)
+[Download the English beta for Windows x64](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/download/v0.5.2-beta/AI-Hardware-Optimizer-0.5.2-beta-win-x64-en.zip) · [Release notes and checksum](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/tag/v0.5.2-beta) · [Русская версия](https://akateshi.gitverse.site/ai-hardware-optimizer/windows.html)
 
 [Model finder](https://akateshi.gitverse.site/ai-hardware-optimizer/en-models.html) · [GGUF VRAM calculator](https://akateshi.gitverse.site/ai-hardware-optimizer/en-vram.html) · [Windows setup](https://akateshi.gitverse.site/ai-hardware-optimizer/en-windows.html) · [Benchmark guides](https://akateshi.gitverse.site/ai-hardware-optimizer/en-guides.html)
 
@@ -19,7 +19,7 @@ Open **AI Hardware Optimizer** from the Start menu. This installs the same unsig
 
 ## Run a benchmark
 
-1. Check the ZIP with `Get-FileHash AI-Hardware-Optimizer-0.5.1-beta-win-x64-en.zip`. The unsigned beta runs on Windows 10 and 11 x64 with .NET Framework 4.8. Keep Windows security protections enabled.
+1. Check the ZIP with `Get-FileHash AI-Hardware-Optimizer-0.5.2-beta-win-x64-en.zip`. The unsigned beta runs on Windows 10 and 11 x64 with .NET Framework 4.8. Keep Windows security protections enabled.
 2. Extract both files into a separate folder. Open `AI-Hardware-Optimizer.exe` without administrator rights. You can use the memory calculator and compare profiles with no server running.
 3. Save your work. For a live test you need an idle local Ollama or LM Studio server and an installed model. Open **Auto-tune**, select your engine and click **Find models**. Choose a model, then **Start test**. Expect CPU and GPU load for a few minutes.
 4. Read the five rounds in order. The app warms up each setting and measures three generations. It repeats the faster candidate and then the original settings. Applying a profile is optional and off by default.
@@ -45,7 +45,7 @@ The app includes no models or engines. It uses local endpoints and does not uplo
 
 **Бесплатная утилита для Windows 10 и 11 x64.** Проверьте скорость локальной модели в Ollama и LM Studio. Если модель не помещается на видеокарте, сравните, как изменится скорость при переносе разного числа слоёв на GPU.
 
-[Скачать ZIP для Windows x64](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/download/v0.5.0-beta/AI-Hardware-Optimizer-0.5.0-beta-win-x64.zip) · [Релиз и контрольная сумма](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/tag/v0.5.0-beta) · [Инструкция](https://akateshi.gitverse.site/ai-hardware-optimizer/windows.html)
+[Скачать ZIP для Windows x64](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/download/v0.5.2-beta/AI-Hardware-Optimizer-0.5.2-beta-win-x64-ru.zip) · [Релиз и контрольная сумма](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/tag/v0.5.2-beta) · [Инструкция](https://akateshi.gitverse.site/ai-hardware-optimizer/windows.html)
 
 ### Как проверить свою модель
 
