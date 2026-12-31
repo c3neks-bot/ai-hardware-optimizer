@@ -12,6 +12,8 @@ Will a local LLM fit on your GPU? Estimate the memory needed for GGUF weights, t
 
 [RTX 3060 12 GB vs RTX 5060 8 GB for local LLMs](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-3060-vs-5060-llm.html) compares five model and context combinations. See why Qwen3 8B fits both cards at 4K and only one of them at 16K with F16 cache.
 
+[GPU price history charts](https://akateshi.gitverse.site/ai-hardware-optimizer/en-gpu-price-history.html) show 160 observations for 13 specific boards in December 2026. Daily US and Russian market lows are separate series starting December 31. Choose a 7, 30 or 90 day window and copy the page URL to share your selection.
+
 [Public price data](./feed/prices.json) · [Update history](https://github.com/c3neks-bot/ai-hardware-optimizer/actions/workflows/gpu-prices.yml). The daily job reads [IT ВСЁ](https://itvse.ru/stati/ceny-na-videokarty/) for Russian listings and [GPU Restock](https://www.gpurestock.com/agents) for US shippable offers excluding Amazon. Each market has its own date. Prices may exclude taxes and delivery. The calculator contacts GitHub for the shared price file only after you enable updates. Model choices and budgets stay on your device.
 
 ## Which model fits my GPU?
@@ -79,6 +81,8 @@ The app includes no models or engines. It uses local endpoints and does not uplo
 **Бесплатная утилита для Windows 10 и 11 x64.** Проверьте скорость локальной модели в Ollama и LM Studio. Если модель не помещается на видеокарте, сравните, как изменится скорость при переносе разного числа слоёв на GPU.
 
 [Скачать ZIP для Windows x64](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/download/v0.5.7-beta/AI-Hardware-Optimizer-0.5.7-beta-win-x64-ru.zip) · [Релиз и контрольная сумма](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/tag/v0.5.7-beta) · [Инструкция](https://akateshi.gitverse.site/ai-hardware-optimizer/windows.html)
+
+[История цен на видеокарты](https://akateshi.gitverse.site/ai-hardware-optimizer/gpu-price-history.html). Посмотрите декабрьские цены 13 модификаций или выберите ежедневные минимумы в рублях и долларах. Даты без данных обозначены пунктиром.
 
 [Выбрать видеокарту под модель и бюджет](https://akateshi.gitverse.site/ai-hardware-optimizer/gpu-budget.html). Проверьте, как длина контекста влияет на объём памяти и цену. Можно сравнить только свои предложения, в том числе с вторичного рынка.
 
