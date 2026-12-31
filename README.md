@@ -8,7 +8,11 @@ Will a local LLM fit on your GPU? Estimate the memory needed for GGUF weights, t
 
 ## Which GPU fits my budget?
 
-[Choose a GPU for your model](https://akateshi.gitverse.site/ai-hardware-optimizer/en-gpu-budget.html). Pick a GGUF file and a context length. Compare dated USD or RUB prices, or enter your own quotes. The tool finds the lowest price with enough VRAM for one session and shows how much you would need to add if you are over budget. Check driver and runtime support separately.
+[Choose a GPU for your model](https://akateshi.gitverse.site/ai-hardware-optimizer/en-gpu-budget.html). Pick a GGUF file and a context length. Turn on daily price updates or enter your own quotes. The tool finds the lowest price with enough VRAM for one session and shows how much you would need to add if you are over budget. Check driver and runtime support separately.
+
+[RTX 3060 12 GB vs RTX 5060 8 GB for local LLMs](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-3060-vs-5060-llm.html) compares five model and context combinations. See why Qwen3 8B fits both cards at 4K and only one of them at 16K with F16 cache.
+
+[Public price data](./feed/prices.json) · [Update history](https://github.com/c3neks-bot/ai-hardware-optimizer/actions/workflows/gpu-prices.yml). The daily job reads [IT ВСЁ](https://itvse.ru/stati/ceny-na-videokarty/) for Russian listings and [GPU Restock](https://www.gpurestock.com/agents) for US shippable offers excluding Amazon. Each market has its own date. Prices may exclude taxes and delivery. The calculator contacts GitHub for the shared price file only after you enable updates. Model choices and budgets stay on your device.
 
 ## Which model fits my GPU?
 
@@ -77,6 +81,8 @@ The app includes no models or engines. It uses local endpoints and does not uplo
 [Скачать ZIP для Windows x64](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/download/v0.5.7-beta/AI-Hardware-Optimizer-0.5.7-beta-win-x64-ru.zip) · [Релиз и контрольная сумма](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/tag/v0.5.7-beta) · [Инструкция](https://akateshi.gitverse.site/ai-hardware-optimizer/windows.html)
 
 [Выбрать видеокарту под модель и бюджет](https://akateshi.gitverse.site/ai-hardware-optimizer/gpu-budget.html). Проверьте, как длина контекста влияет на объём памяти и цену. Можно сравнить только свои предложения, в том числе с вторичного рынка.
+
+[RTX 3060 12 ГБ или RTX 5060 8 ГБ для локальных нейросетей?](https://akateshi.gitverse.site/ai-hardware-optimizer/rtx-3060-vs-5060-llm.html) Сравните, сколько памяти останется для Qwen3 и Qwen2.5 Coder. В калькуляторе можно включить ежедневное обновление цен с GitHub. Бюджет и ваши цены остаются в браузере.
 
 [Подобрать модель под свой ПК](https://akateshi.gitverse.site/ai-hardware-optimizer/models.html). Укажите видеокарту, объём ОЗУ и задачу. Сайт покажет расчётный запас памяти и предложит настройки. Если ищете конкретную модель, введите её название.
 
