@@ -13,16 +13,16 @@
   </Company_Info>
   <Program_Info>
     <Program_Name>AI Hardware Optimizer</Program_Name>
-    <Program_Version>0.5.3</Program_Version>
+    <Program_Version>0.5.4</Program_Version>
     <Program_Release_Month>12</Program_Release_Month>
-    <Program_Release_Day>30</Program_Release_Day>
+    <Program_Release_Day>31</Program_Release_Day>
     <Program_Release_Year>2026</Program_Release_Year>
     <Program_Type>Freeware</Program_Type>
     <Program_Release_Status>Beta</Program_Release_Status>
     <Program_Install_Support>No Install Support</Program_Install_Support>
     <Program_OS_Support>Windows 10,Windows 11</Program_OS_Support>
     <Program_Language>English</Program_Language>
-    <Program_Change_Info>Compare F16 and Q8_0 KV cache memory at the same context length when VRAM runs short.</Program_Change_Info>
+    <Program_Change_Info>Compare medians, ranges and generation times for sets of 3 to 30 speed measurements.</Program_Change_Info>
     <Program_Specific_Category>Utilities</Program_Specific_Category>
     <Program_Category_Class>System Utilities::Benchmarking</Program_Category_Class>
     <Program_Categories>GPU benchmarking,Memory calculators,Local language models</Program_Categories>
@@ -30,8 +30,8 @@
     <Program_Cost_Dollars>0.00</Program_Cost_Dollars>
     <Expire_Info><Has_Expire_Info>N</Has_Expire_Info></Expire_Info>
     <File_Info>
-      <File_Size_Bytes>65695</File_Size_Bytes>
-      <File_Size_K>64</File_Size_K>
+      <File_Size_Bytes>68052</File_Size_Bytes>
+      <File_Size_K>66</File_Size_K>
       <File_Size_MB>0.06</File_Size_MB>
     </File_Info>
   </Program_Info>
@@ -58,7 +58,7 @@ This is the English portable beta for Windows 10 and 11 x64 with .NET Framework 
       <Application_XML_File_URL>https://raw.githubusercontent.com/c3neks-bot/ai-hardware-optimizer/main/ai-hardware-optimizer.xml</Application_XML_File_URL>
     </Application_URLs>
     <Download_URLs>
-      <Primary_Download_URL>https://github.com/c3neks-bot/ai-hardware-optimizer/releases/download/v0.5.3-beta/AI-Hardware-Optimizer-0.5.3-beta-win-x64-en.zip</Primary_Download_URL>
+      <Primary_Download_URL>https://github.com/c3neks-bot/ai-hardware-optimizer/releases/download/v0.5.4-beta/AI-Hardware-Optimizer-0.5.4-beta-win-x64-en.zip</Primary_Download_URL>
     </Download_URLs>
   </Web_Info>
   <Permissions>
