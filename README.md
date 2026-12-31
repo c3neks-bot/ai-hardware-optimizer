@@ -6,6 +6,19 @@ Will a local LLM fit on your GPU? Estimate the memory needed for GGUF weights, t
 
 [Model finder](https://akateshi.gitverse.site/ai-hardware-optimizer/en-models.html) · [GGUF VRAM calculator](https://akateshi.gitverse.site/ai-hardware-optimizer/en-vram.html) · [Windows setup](https://akateshi.gitverse.site/ai-hardware-optimizer/en-windows.html) · [Benchmark guides](https://akateshi.gitverse.site/ai-hardware-optimizer/en-guides.html)
 
+## Which model fits my GPU?
+
+Choose a card to compare context lengths, GGUF weights and KV cache formats. Open the full catalog to pick a task and adjust system RAM. The recommendations use estimated memory for one session. Measure speed on your own PC.
+
+| Desktop GPU | Try this comparison |
+| --- | --- |
+| [RTX 3060 · 8/12 GB](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-3060.html) | Check a 14B model on both versions of the card. |
+| [RTX 4060 · 8 GB](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-4060-8gb.html) and [RTX 5060 · 8 GB](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-5060.html) | Compare Qwen3 8B for chat with Qwen2.5 Coder 7B for long files. |
+| [RTX 5060 Ti · 8/16 GB](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-5060-ti.html) | See how much space a 32K context leaves on the 16 GB version. |
+| [RTX 5070 · 12 GB](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-5070.html) | Compare 14B at 8K with 8B at 32K. |
+| [RTX 4090 · 24 GB](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-4090.html) | See how close 32B at 16K comes to the memory limit. |
+| [RTX 5090 · 32 GB](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-5090.html) | Compare Q4_K_M and Q5_K_M weights for a 32B model at 32K. |
+
 ## Install with Scoop
 
 The project maintains its own [Scoop bucket](./bucket/ai-hardware-optimizer.json). If you already use Scoop on Windows x64, run these commands in PowerShell.
@@ -58,6 +71,8 @@ The app includes no models or engines. It uses local endpoints and does not uplo
 **Бесплатная утилита для Windows 10 и 11 x64.** Проверьте скорость локальной модели в Ollama и LM Studio. Если модель не помещается на видеокарте, сравните, как изменится скорость при переносе разного числа слоёв на GPU.
 
 [Скачать ZIP для Windows x64](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/download/v0.5.7-beta/AI-Hardware-Optimizer-0.5.7-beta-win-x64-ru.zip) · [Релиз и контрольная сумма](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/tag/v0.5.7-beta) · [Инструкция](https://akateshi.gitverse.site/ai-hardware-optimizer/windows.html)
+
+[Подобрать модель под свой ПК](https://akateshi.gitverse.site/ai-hardware-optimizer/models.html). Укажите видеокарту, объём ОЗУ и задачу. Сайт покажет расчётный запас памяти и предложит настройки. Если ищете конкретную модель, введите её название.
 
 ### Сколько времени можно сэкономить
 
