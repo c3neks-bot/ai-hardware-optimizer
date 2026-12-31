@@ -6,6 +6,10 @@ Will a local LLM fit on your GPU? Estimate the memory needed for GGUF weights, t
 
 [Model finder](https://akateshi.gitverse.site/ai-hardware-optimizer/en-models.html) · [GGUF VRAM calculator](https://akateshi.gitverse.site/ai-hardware-optimizer/en-vram.html) · [Windows setup](https://akateshi.gitverse.site/ai-hardware-optimizer/en-windows.html) · [Benchmark guides](https://akateshi.gitverse.site/ai-hardware-optimizer/en-guides.html)
 
+## Which GPU fits my budget?
+
+[Choose a GPU for your model](https://akateshi.gitverse.site/ai-hardware-optimizer/en-gpu-budget.html). Pick a GGUF file and a context length. Compare dated USD or RUB prices, or enter your own quotes. The tool finds the lowest price with enough VRAM for one session and shows how much you would need to add if you are over budget. Check driver and runtime support separately.
+
 ## Which model fits my GPU?
 
 Choose a card to compare context lengths, GGUF weights and KV cache formats. Open the full catalog to pick a task and adjust system RAM. The recommendations use estimated memory for one session. Measure speed on your own PC.
@@ -71,6 +75,8 @@ The app includes no models or engines. It uses local endpoints and does not uplo
 **Бесплатная утилита для Windows 10 и 11 x64.** Проверьте скорость локальной модели в Ollama и LM Studio. Если модель не помещается на видеокарте, сравните, как изменится скорость при переносе разного числа слоёв на GPU.
 
 [Скачать ZIP для Windows x64](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/download/v0.5.7-beta/AI-Hardware-Optimizer-0.5.7-beta-win-x64-ru.zip) · [Релиз и контрольная сумма](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/tag/v0.5.7-beta) · [Инструкция](https://akateshi.gitverse.site/ai-hardware-optimizer/windows.html)
+
+[Выбрать видеокарту под модель и бюджет](https://akateshi.gitverse.site/ai-hardware-optimizer/gpu-budget.html). Проверьте, как длина контекста влияет на объём памяти и цену. Можно сравнить только свои предложения, в том числе с вторичного рынка.
 
 [Подобрать модель под свой ПК](https://akateshi.gitverse.site/ai-hardware-optimizer/models.html). Укажите видеокарту, объём ОЗУ и задачу. Сайт покажет расчётный запас памяти и предложит настройки. Если ищете конкретную модель, введите её название.
 
