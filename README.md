@@ -6,6 +6,12 @@ Will a local LLM fit on your GPU? Estimate the memory needed for GGUF weights, t
 
 [Model finder](https://akateshi.gitverse.site/ai-hardware-optimizer/en-models.html) · [GGUF VRAM calculator](https://akateshi.gitverse.site/ai-hardware-optimizer/en-vram.html) · [Windows setup](https://akateshi.gitverse.site/ai-hardware-optimizer/en-windows.html) · [Benchmark guides](https://akateshi.gitverse.site/ai-hardware-optimizer/en-guides.html)
 
+## Is Ollama running on CPU?
+
+Send a short prompt to a local model, then run `ollama ps` in PowerShell while it replies. If you see **100% CPU**, [check GPU detection on Windows](https://akateshi.gitverse.site/ai-hardware-optimizer/en-ollama-slow-windows.html) before changing layer settings.
+
+If the GPU works, open **Auto-tune → Get started** in the Windows beta. Compare your baseline with the retest. Keep the original settings if they perform just as well. [Vote on benchmark history after your test](https://akateshi.gitverse.site/ai-hardware-optimizer/en-windows.html#feedback). Voting is optional and public on GitVerse. Keep your logs private.
+
 ## Which GPU fits my budget?
 
 [Choose a GPU for your model](https://akateshi.gitverse.site/ai-hardware-optimizer/en-gpu-budget.html). Pick a GGUF file and a context length. Turn on daily price updates or enter your own quotes. The tool finds the lowest price with enough VRAM for one session and shows how much you would need to add if you are over budget. Check driver and runtime support separately.
@@ -77,6 +83,8 @@ The app includes no models or engines. It uses local endpoints and does not uplo
 - [Would you use local retest history?](https://gitverse.ru/Akateshi/ai-hardware-optimizer/issues/1) The existing poll is in Russian. React with 👍 for a one-time ₽590 purchase per PC, 👀 if the free app is enough, 🎉 if you use another tool or 👎 if you have no use for it. Reactions are public. There are no preorders.
 
 ## Русская версия
+
+Если `ollama ps` показывает **100% CPU**, [проверьте, видит ли Ollama видеокарту](https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-slow-windows.html). Когда карта заработает, откройте «Автонастройка» → «Как начать» и сравните скорость до и после повторной проверки. [После теста можно проголосовать за историю замеров](https://akateshi.gitverse.site/ai-hardware-optimizer/windows.html#feedback). Реакция на GitVerse публичная. Присылать отчёт не нужно.
 
 **Бесплатная утилита для Windows 10 и 11 x64.** Проверьте скорость локальной модели в Ollama и LM Studio. Если модель не помещается на видеокарте, сравните, как изменится скорость при переносе разного числа слоёв на GPU.
 
