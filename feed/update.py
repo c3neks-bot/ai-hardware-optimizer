@@ -155,6 +155,18 @@ def fetch(market):
         raise ValueError('robots policy')
     return rub(get(RU,'text/html'))
 
+def record(data, market, new):
+    # Source day, not the clock of the job. A retry replaces the same day.
+    days = data.setdefault('history', {}).setdefault(market, {})
+    if not days and market in data:
+        prior = data[market]
+        days[prior['date']] = prior['prices']
+    days[new['date']] = new['prices']
+    end = datetime.fromisoformat(new['date'])
+    data['history'][market] = {day: rows for day, rows in days.items()
+                               if 0 <= (end-datetime.fromisoformat(day)).days < 90}
+    data[market] = new
+
 def run():
     data = json.loads(FILE.read_text(encoding='utf8')) if FILE.exists() else {'version':1}
     failures = 0
@@ -162,7 +174,7 @@ def run():
         try:
             new = fetch(market)
             check(market,new,data.get(market))
-            data[market] = new
+            record(data,market,new)
             print(market,new['date'],len(new['prices']))
         except (OSError,ValueError,TypeError,KeyError,AttributeError,OverflowError) as err:
             failures += 1
@@ -170,7 +182,10 @@ def run():
     if failures==2 or not {'RUB','USD'}<=data.keys():
         return 1
     temp = FILE.with_suffix('.tmp')
-    temp.write_bytes((json.dumps(data,sort_keys=True,indent=2)+'\n').encode())
+    body = (json.dumps(data,sort_keys=True,separators=(',',':'))+'\n').encode()
+    if len(body)>90000:
+        raise ValueError('history too large')
+    temp.write_bytes(body)
     os.replace(temp,FILE)
     return 0
 
