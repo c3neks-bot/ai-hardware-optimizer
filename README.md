@@ -1,6 +1,6 @@
 # AI Hardware Optimizer
 
-**[Open the calculators in English](https://c3neks-bot.github.io/ai-hardware-optimizer/en-index.html) · [Открыть сайт на русском](https://c3neks-bot.github.io/ai-hardware-optimizer/)**
+**[Open AI Hardware Optimizer in English](https://c3neks-bot.github.io/ai-hardware-optimizer/en-index.html) · [Открыть сайт на русском](https://c3neks-bot.github.io/ai-hardware-optimizer/)**
 
 Will a local LLM fit on your GPU? Estimate the memory needed for GGUF weights, the KV cache and other apps, then benchmark your installed model in **Ollama or LM Studio** on Windows.
 
@@ -133,7 +133,3 @@ The app includes no models or engines. It uses local endpoints and does not uplo
 - [Qwen3 14B на RTX 4060. Результаты замеров версии 0.4](https://c3neks-bot.github.io/ai-hardware-optimizer/ollama-lm-studio-speed.html)
 - [Сравнить по три замера после обновления движка](https://c3neks-bot.github.io/ai-hardware-optimizer/ollama-lm-studio-slower.html)
 - [Голосование о повторной проверке с историей](https://gitverse.ru/Akateshi/ai-hardware-optimizer/issues/1)
-
-### Other site addresses · Другие адреса сайта
-
-GitVerse Pages · [English](https://akateshi.gitverse.site/ai-hardware-optimizer/en-index.html) · [Русский](https://akateshi.gitverse.site/ai-hardware-optimizer/index.html)

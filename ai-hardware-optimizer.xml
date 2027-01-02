@@ -7,7 +7,7 @@
   </MASTER_PAD_VERSION_INFO>
   <Company_Info>
     <Company_Name>c3neks-bot</Company_Name>
-    <Company_WebSite_URL>https://akateshi.gitverse.site/ai-hardware-optimizer/en-index.html</Company_WebSite_URL>
+    <Company_WebSite_URL>https://c3neks-bot.github.io/ai-hardware-optimizer/en-index.html</Company_WebSite_URL>
     <Contact_Info/>
     <Support_Info/>
   </Company_Info>
@@ -53,7 +53,7 @@ This is the English portable beta for Windows 10 and 11 x64 with .NET Framework 
   </Program_Descriptions>
   <Web_Info>
     <Application_URLs>
-      <Application_Info_URL>https://akateshi.gitverse.site/ai-hardware-optimizer/en-windows.html</Application_Info_URL>
+      <Application_Info_URL>https://c3neks-bot.github.io/ai-hardware-optimizer/en-windows.html</Application_Info_URL>
       <Application_Screenshot_URL>https://raw.githubusercontent.com/c3neks-bot/ai-hardware-optimizer/main/auto-tune-en.png</Application_Screenshot_URL>
       <Application_XML_File_URL>https://raw.githubusercontent.com/c3neks-bot/ai-hardware-optimizer/main/ai-hardware-optimizer.xml</Application_XML_File_URL>
     </Application_URLs>
