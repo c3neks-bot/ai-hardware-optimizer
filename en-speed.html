@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Calculate generation time for up to 1,000 sequential LLM replies. Compare 3–30 Ollama or LM Studio runs and see how much time a faster setup saves."><meta name="theme-color" content="#f8f9f6">
+<meta name="description" content="Compare 3–30 Ollama runs using JSONL or token rates. Calculate median tokens per second and estimate generation time for up to 1,000 replies."><meta name="theme-color" content="#f8f9f6">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
 <title>Ollama and LM Studio tokens per second calculator · compare runs</title>
@@ -12,12 +12,12 @@
 <meta property="og:site_name" content="AI Hardware Optimizer">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Ollama and LM Studio tokens per second calculator · compare runs">
-<meta property="og:description" content="Calculate generation time for up to 1,000 sequential LLM replies. Compare 3–30 Ollama or LM Studio runs and see how much time a faster setup saves.">
+<meta property="og:description" content="Compare 3–30 Ollama runs using JSONL or token rates. Calculate median tokens per second and estimate generation time for up to 1,000 replies.">
 <meta property="og:url" content="https://c3neks-bot.github.io/ai-hardware-optimizer/en-speed.html">
 <meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
 <meta property="og:image:alt" content="Exploded view of a graphics card">
 <link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./en-catalog.js" integrity="sha384-vy23xBCJzj7jD9Rc5jrwfdJrJbisxQFcEfRljvIZ5lum3qVf/xFrq5hiKRBmMEI4"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./en-app.js" integrity="sha384-pp84zW9SURCDiZH/1Y8r40stwAUQl2hYTIbtSIm7X46nSbUu+Wx04Si3HdSUcJoD"></script><link rel="stylesheet" href="./series.css" integrity="sha384-WnTXTjiGCBRabuoVm4w4jaG7xoCgeGLk0GIqQerSd45/fDIQ0opIC48MgOKOxP+T"><script defer src="./series-056.js" integrity="sha384-rqZJKg//VDM8iM7x8grLYN+uniOv0xDVLzNcueLRkket3OSuk1WpLZlD4i44E7ua"></script></head>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./en-catalog.js" integrity="sha384-vy23xBCJzj7jD9Rc5jrwfdJrJbisxQFcEfRljvIZ5lum3qVf/xFrq5hiKRBmMEI4"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./en-app.js" integrity="sha384-pp84zW9SURCDiZH/1Y8r40stwAUQl2hYTIbtSIm7X46nSbUu+Wx04Si3HdSUcJoD"></script><link rel="stylesheet" href="./series.css" integrity="sha384-WnTXTjiGCBRabuoVm4w4jaG7xoCgeGLk0GIqQerSd45/fDIQ0opIC48MgOKOxP+T"><script defer src="./series-056.js" integrity="sha384-hLvSjt/wB4jhpkuGAz9Nw1cwAnavpFyfSdfHvYHzNMI08rPRv7Nm9Qabow5l9UYd"></script></head>
 <body data-page="speed"><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="./en-index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
 <nav id="nav" aria-label="Navigation"><a href="./en-models.html" >Model finder</a><a href="./en-vram.html" >VRAM calculator</a><a href="./en-speed.html" aria-current="page">Speed</a><a href="./en-guides.html" >Guides</a></nav>
 <div class="headTools"><a id="switchLanguage" lang="ru" hreflang="ru" class="locale" href="./speed.html" aria-label="Русский" title="Русский">RU</a><button id="saved" class="quiet" title="Saved" aria-label="Saved"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Saved</span><b id="savedCount" hidden></b></button>
@@ -31,11 +31,14 @@
 <div class="panel" aria-live="polite" id="speedResult"></div></section>
 <section class="panel seriesBlock" id="series" aria-labelledby="seriesTitle">
 <h2 id="seriesTitle">Compare benchmark runs before and after tuning</h2>
-<p>Enter 3 to 30 generation rates in each field, separated by spaces or new lines. Use the same prompt and model. The time estimate covers generation only.</p>
-<div class="seriesLine"><span class="note" id="seriesSource">Example data</span><button type="button" class="plain" id="seriesDemo">Example</button><button type="button" class="plain" id="seriesReset">Clear sets</button></div>
+<p>Paste 3–30 readings per set. Enter tokens per second separated by spaces or use Ollama API statistics in JSON Lines format.</p>
+<details id="ollama-json"><summary>How to compare Ollama API results with JSONL</summary>
+<p>Copy only the final line from each run. Two fields are enough. For example, <code>{"eval_count":60,"eval_duration":2000000000}</code> means 60 tokens in 2 seconds, or 30 tok/s. Use one JSON object per line. Keep each field in a single format.</p>
+<p>Use the same model and prompt. Leave out conversation text. The calculator runs in your browser. To check load time and prompt processing, <a href="./en-ollama.html#timings">inspect a single run</a>.</p></details>
+<div class="seriesLine"><span class="note" id="seriesSource">Example data</span><button type="button" class="plain" id="seriesDemo">Example</button><button type="button" class="plain" id="seriesJson">JSONL example</button><button type="button" class="plain" id="seriesReset">Clear sets</button></div>
 <div class="seriesGrid">
-<label>Before, tok/s<textarea id="seriesA" rows="2" spellcheck="false" autocomplete="off" aria-describedby="seriesASummary">29 30 31 30 48</textarea><span id="seriesASummary"></span></label>
-<label>After, tok/s<textarea id="seriesB" rows="2" spellcheck="false" autocomplete="off" aria-describedby="seriesBSummary">34 37 36 35 36</textarea><span id="seriesBSummary"></span></label></div>
+<label>Before, tok/s or JSONL<textarea id="seriesA" rows="3" spellcheck="false" autocomplete="off" aria-describedby="seriesASummary">29 30 31 30 48</textarea><span id="seriesASummary"></span></label>
+<label>After, tok/s or JSONL<textarea id="seriesB" rows="3" spellcheck="false" autocomplete="off" aria-describedby="seriesBSummary">34 37 36 35 36</textarea><span id="seriesBSummary"></span></label></div>
 <div class="seriesGrid"><label class="seriesLen">Tokens per reply<input id="seriesLength" inputmode="numeric" autocomplete="off" value="500"></label><label class="seriesLen">Sequential replies<input id="seriesCount" inputmode="numeric" autocomplete="off" maxlength="8" value="30" aria-describedby="seriesBatch"></label></div>
 <div class="readout" role="status"><strong id="seriesResult"></strong><p id="seriesBatch"></p><p id="seriesHint"></p></div>
 <p class="note">Each field shows the median, the minimum and maximum, and the number of runs n. In the example a single spike to 48 tok/s leaves the median at 30. After tuning the median is 36 tok/s. That gives about 13.89 s for 500 tokens instead of 16.67 s.</p>

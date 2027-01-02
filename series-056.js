@@ -6,20 +6,38 @@
  const fmt=(x,d=4)=>x.toLocaleString(en?'en-US':'ru-RU',{maximumFractionDigits:d});
  const unit=t(' ток/с',' tok/s');
  function stats(raw){
-  if(raw.length>2048)return null;
-  const fields=raw.trim().split(/[;\s]+/);
-  if(fields.length<3||fields.length>30)return null;
-  const numbers=fields.map(v=>/^\d{1,7}(?:[.,]\d{1,3})?$/.test(v)?Number(v.replace(',','.')):NaN);
+  if(raw.length>65536)return null;
+  const json=raw.trimStart().startsWith('{');
+  let numbers;
+  if(json){
+   const lines=raw.split(/[\r\n]+/).map(x=>x.trim()).filter(Boolean);
+   if(lines.length<3||lines.length>30)return null;
+   try{
+    numbers=lines.map(line=>{
+     if(!line.startsWith('{'))return NaN;
+     const obj=JSON.parse(line);
+     if(obj.done!==undefined&&obj.done!==true)return NaN;
+     const {eval_duration:ns,eval_count:n}=obj;
+     if(!Number.isSafeInteger(ns)||!Number.isSafeInteger(n)||ns<=0||n<=0)return NaN;
+     return n*1e9/ns;
+    });
+   }catch{return null;}
+  }else{
+   if(raw.length>2048)return null;
+   const fields=raw.trim().split(/[;\s]+/);
+   if(fields.length<3||fields.length>30)return null;
+   numbers=fields.map(v=>/^\d{1,7}(?:[.,]\d{1,3})?$/.test(v)?Number(v.replace(',','.')):NaN);
+  }
   if(!numbers.every(n=>n>=.001&&n<=1000000))return null;
   numbers.sort((a,b)=>a-b);
   const n=numbers.length;
-  return {lo:numbers[0],hi:numbers[n-1],mid:(numbers[(n-1)>>1]+numbers[n>>1])/2,n};
+  return {json,lo:numbers[0],hi:numbers[n-1],mid:(numbers[(n-1)>>1]+numbers[n>>1])/2,n};
  }
  function rate(id){
   const input=get(id),r=stats(input.value);
   input.setAttribute('aria-invalid',String(!r&&input.value.trim()!==''));
-  get(id+'Summary').textContent=r?t('Медиана ','Median ')+fmt(r.mid)+unit+' · '+fmt(r.lo)+'–'+fmt(r.hi)+' · n = '+r.n:
-     t('Введите от 3 до 30 скоростей.','Enter 3 to 30 rates.');
+  get(id+'Summary').textContent=r?t('Медиана ','Median ')+fmt(r.mid)+unit+' · '+fmt(r.lo)+'–'+fmt(r.hi)+' · n = '+r.n+(r.json?' · JSON':''):
+     input.value.trimStart().startsWith('{')?t('Нужны 3–30 итоговых строк JSON. Проверьте eval_count и eval_duration.','Use 3–30 final JSON lines. Check eval_count and eval_duration.'):t('Введите от 3 до 30 скоростей.','Enter 3 to 30 rates.');
   return r;
  }
  function draw(){
@@ -34,7 +52,7 @@
   const headline=get('seriesResult'),hint=get('seriesHint');
   if(!a||!b||!ok){
    headline.textContent='';
-   hint.textContent=ok?t('Нужны обе серии. Разделяйте замеры пробелами или переносами строк.','Enter both sets, separated by spaces or line breaks.'):t('Укажите от 1 до 10 000 000 токенов.','Enter 1 to 10,000,000 tokens.');
+   hint.textContent=ok?t('Заполните обе серии. В каждом поле используйте один формат.','Enter both sets. Use one format per field.'):t('Укажите от 1 до 10 000 000 токенов.','Enter 1 to 10,000,000 tokens.');
    return;
   }
   const diff=100*(b.mid/a.mid-1);
@@ -60,6 +78,18 @@
  }
  for(const k of ['seriesA','seriesB','seriesLength','seriesCount'])get(k).addEventListener('input',()=>{
    get('seriesSource').textContent=t('Расчёт по полям','Using current inputs');draw();
+ });
+ get('seriesJson').addEventListener('click',()=>{
+   const sample=values=>values.map(n=>JSON.stringify({eval_count:n,eval_duration:2000000000})).join('\n');
+   get('seriesA').value=sample([58,60,62]);
+   get('seriesB').value=sample([70,72,74]);
+   for(const k of ['seriesLength','seriesCount'])get(k).value=get(k).defaultValue;
+   get('seriesSource').textContent=t('Пример из API Ollama','Ollama API example');
+   draw();
+ });
+ window.addEventListener('pagehide',()=>{
+   for(const k of ['seriesA','seriesB'])if(get(k).value.includes('{'))get(k).value='';
+   draw();
  });
  get('seriesReset').addEventListener('click',()=>{
    for(const k of ['seriesA','seriesB'])get(k).value='';
