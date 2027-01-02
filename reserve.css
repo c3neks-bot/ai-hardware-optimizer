@@ -1,0 +1,12 @@
+#reserve-tool{border-block:1px solid var(--ink);padding:24px 0;margin:24px 0}
+#reserve-tool .inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end}
+#reserve-tool .field>span{font-size:.94rem}
+#reserve-tool input[aria-invalid=true]{border-color:var(--ochre)}
+#reserve-tool .budget{margin:22px 0 0;font-size:.95rem}
+#reserve-answer{display:block;color:var(--ink);font:600 clamp(1.05rem,3vw,1.55rem)/1.35 var(--mono);letter-spacing:-.03em;overflow-wrap:anywhere;border-left:4px solid var(--orange);padding-left:12px;margin:9px 0 20px}
+#reserve-box{background:#24272b;padding:18px 20px;border-radius:12px;color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+#reserve-cmd{font:1rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;max-width:100%}
+#reserve-copy{background:#fff;color:#161719;font-size:.9rem;font-weight:600;line-height:1.3;padding:11px 15px;border-radius:8px;white-space:normal}
+#reserve-copy:hover{background:#ffdecc}
+#reserve-copy:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media(max-width:680px){#reserve-tool .inputs{grid-template-columns:1fr;gap:13px}#reserve-box{padding:16px}#reserve-cmd{font-size:.94rem}}
