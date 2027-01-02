@@ -62,7 +62,7 @@ Open **Speed → Compare sets**. Paste statistics for 3–30 runs on each side. 
 
 ## Run a benchmark
 
-[Compare the median speed of several runs](https://c3neks-bot.github.io/ai-hardware-optimizer/en-speed.html#series) in your browser or choose **Speed → Compare sets** in 0.5.7. Enter 3 to 30 rates per set, separated by spaces or line breaks.
+[Compare the median speed of several runs](https://c3neks-bot.github.io/ai-hardware-optimizer/en-speed.html#series) in your browser or choose **Speed → Compare sets** in 0.5.7. Enter 3 to 30 rates per set. The [browser calculator also accepts Ollama JSONL](https://c3neks-bot.github.io/ai-hardware-optimizer/en-speed.html#ollama-json). Paste just the final `eval_count` and `eval_duration` values as one JSON object per run.
 
 1. Check the ZIP with `Get-FileHash AI-Hardware-Optimizer-0.5.7-beta-win-x64-en.zip`. The unsigned beta runs on Windows 10 and 11 x64 with .NET Framework 4.8. Keep Windows security protections enabled.
 2. Extract both files into a separate folder. Open `AI-Hardware-Optimizer.exe` without administrator rights. You can use the memory calculator and compare profiles with no server running.
@@ -131,7 +131,7 @@ The app includes no models or engines. It uses local endpoints and does not uplo
 
 ### Калькуляторы и примеры
 
-- [Сравнить медианы скорости до и после настройки](https://c3neks-bot.github.io/ai-hardware-optimizer/speed.html#series). В 0.5.7 откройте «Скорость» → «Серии замеров».
+- [Сравнить медианы скорости до и после настройки](https://c3neks-bot.github.io/ai-hardware-optimizer/speed.html#series). В 0.5.7 откройте «Скорость» → «Серии замеров». В [веб-калькуляторе можно сравнить JSONL из Ollama](https://c3neks-bot.github.io/ai-hardware-optimizer/speed.html#ollama-json). Вставьте по одному итоговому объекту JSON с полями `eval_count` и `eval_duration` на строку.
 
 - [Калькулятор VRAM для LM Studio](https://c3neks-bot.github.io/ai-hardware-optimizer/lm-studio.html#compare). Сравните окна от 4K до 32K для 20 моделей и поделитесь ссылкой на расчёт.
 - [Как сохранить контекст 16K у Qwen3 8B на 8 ГБ](https://c3neks-bot.github.io/ai-hardware-optimizer/qwen3-8b-8gb-kv-cache.html). Сравните кэш F16 и Q8_0. В версии 0.5.7 это можно сделать на вкладке «Память» без изменения настроек движка.
