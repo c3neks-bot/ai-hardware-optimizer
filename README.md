@@ -28,7 +28,7 @@ If the GPU works, open **Auto-tune → Get started** in the Windows beta. Compar
 
 ## Which model fits my GPU?
 
-Choose a card to compare context lengths, GGUF weights and KV cache formats. Open the full catalog to pick a task and adjust system RAM. The recommendations use estimated memory for one session. Measure speed on your own PC.
+Choose a card or [compare 4K to 32K contexts in the LM Studio VRAM calculator](https://c3neks-bot.github.io/ai-hardware-optimizer/en-lm-studio.html#compare). Open the full catalog to pick a task and adjust system RAM. The recommendations use estimated memory for one session. Measure speed on your own PC.
 
 | Desktop GPU | Try this comparison |
 | --- | --- |
@@ -133,6 +133,7 @@ The app includes no models or engines. It uses local endpoints and does not uplo
 
 - [Сравнить медианы скорости до и после настройки](https://c3neks-bot.github.io/ai-hardware-optimizer/speed.html#series). В 0.5.7 откройте «Скорость» → «Серии замеров».
 
+- [Калькулятор VRAM для LM Studio](https://c3neks-bot.github.io/ai-hardware-optimizer/lm-studio.html#compare). Сравните окна от 4K до 32K для 20 моделей и поделитесь ссылкой на расчёт.
 - [Как сохранить контекст 16K у Qwen3 8B на 8 ГБ](https://c3neks-bot.github.io/ai-hardware-optimizer/qwen3-8b-8gb-kv-cache.html). Сравните кэш F16 и Q8_0. В версии 0.5.7 это можно сделать на вкладке «Память» без изменения настроек движка.
 
 - [Qwen3 4B и 14B на RTX 4060 с 8 ГБ памяти](https://c3neks-bot.github.io/ai-hardware-optimizer/qwen3-4b-vs-14b.html) Сравните результаты 120 замеров в двух движках и рассчитайте время генерации своего ответа.
