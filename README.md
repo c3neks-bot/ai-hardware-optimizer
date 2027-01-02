@@ -54,6 +54,8 @@ At 30 tokens/s, generating 30 replies of 600 tokens each takes 10 minutes. At 36
 
 ## Compare Ollama and llama.cpp logs
 
+[Calculate a VRAM reserve for llama.cpp](https://c3neks-bot.github.io/ai-hardware-optimizer/en-llama-cpp.html#reserve) before starting the server. With 7 GiB free and 1.5 GiB set aside for other apps, the model, cache and buffers have about 5.5 GiB to share. Adjust the values and copy the `llama-server` command for your context length.
+
 Open **Speed → Compare sets**. Paste statistics for 3–30 runs on each side. In Ollama, look for `eval rate`. In llama.cpp, use `eval time`. Prompt rates are excluded. Check the sample count **n** before saving the TXT summary. [See the Qwen3 4B retest on RTX 4060](https://c3neks-bot.github.io/ai-hardware-optimizer/en-rtx-4060-ollama-lm-studio.html#retest-057).
 
 ## Run a benchmark
@@ -107,6 +109,8 @@ The app includes no models or engines. It uses local endpoints and does not uplo
 На 30 ответов по 600 токенов при 30 ток/с уйдёт 10 минут, при 36 ток/с — 8 минут 20 секунд. [Подставьте свои замеры](https://c3neks-bot.github.io/ai-hardware-optimizer/speed.html#series) или выберите «Скорость» → «Ответов подряд». Кнопка «Сохранить TXT» запишет результаты без исходных логов и ответов модели. Оценка не учитывает загрузку, обработку запроса и паузы.
 
 ### Как сравнить логи Ollama и llama.cpp
+
+[Рассчитайте запас видеопамяти для llama.cpp](https://c3neks-bot.github.io/ai-hardware-optimizer/llama-cpp.html#reserve) перед запуском сервера. Если свободно 7 ГиБ и вы хотите оставить 1,5 ГиБ для других программ, на модель, кеш и буферы останется около 5,5 ГиБ. Укажите свои значения и скопируйте команду `llama-server` для нужной длины контекста.
 
 Откройте «Скорость» → «Серии замеров». Вставьте в каждое поле статистику 3–30 запусков. Программа извлечёт скорость генерации из строк `eval rate` или `eval time` и пропустит `prompt eval`. Сверьте число замеров **n** перед сохранением TXT. [Повторная проверка Qwen3 4B на RTX 4060](https://c3neks-bot.github.io/ai-hardware-optimizer/rtx-4060-ollama-lm-studio.html#retest-057).
 
