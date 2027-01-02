@@ -1,24 +1,26 @@
 # AI Hardware Optimizer
 
+**[Open the calculators in English](https://c3neks-bot.github.io/ai-hardware-optimizer/en-index.html) · [Открыть сайт на русском](https://c3neks-bot.github.io/ai-hardware-optimizer/)**
+
 Will a local LLM fit on your GPU? Estimate the memory needed for GGUF weights, the KV cache and other apps, then benchmark your installed model in **Ollama or LM Studio** on Windows.
 
-[Download the English beta for Windows x64](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/download/v0.5.7-beta/AI-Hardware-Optimizer-0.5.7-beta-win-x64-en.zip) · [Release notes and checksum](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/tag/v0.5.7-beta) · [Русская версия](https://akateshi.gitverse.site/ai-hardware-optimizer/windows.html)
+[Download the English beta for Windows x64](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/download/v0.5.7-beta/AI-Hardware-Optimizer-0.5.7-beta-win-x64-en.zip) · [Release notes and checksum](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/tag/v0.5.7-beta) · [Русская версия](https://c3neks-bot.github.io/ai-hardware-optimizer/windows.html)
 
-[Model finder](https://akateshi.gitverse.site/ai-hardware-optimizer/en-models.html) · [GGUF VRAM calculator](https://akateshi.gitverse.site/ai-hardware-optimizer/en-vram.html) · [Windows setup](https://akateshi.gitverse.site/ai-hardware-optimizer/en-windows.html) · [Benchmark guides](https://akateshi.gitverse.site/ai-hardware-optimizer/en-guides.html)
+[Model finder](https://c3neks-bot.github.io/ai-hardware-optimizer/en-models.html) · [GGUF VRAM calculator](https://c3neks-bot.github.io/ai-hardware-optimizer/en-vram.html) · [Windows setup](https://c3neks-bot.github.io/ai-hardware-optimizer/en-windows.html) · [Benchmark guides](https://c3neks-bot.github.io/ai-hardware-optimizer/en-guides.html)
 
 ## Is Ollama running on CPU?
 
-Send a short prompt to a local model, then run `ollama ps` in PowerShell while it replies. If you see **100% CPU**, [check GPU detection on Windows](https://akateshi.gitverse.site/ai-hardware-optimizer/en-ollama-slow-windows.html) before changing layer settings.
+Send a short prompt to a local model, then run `ollama ps` in PowerShell while it replies. If you see **100% CPU**, [check GPU detection on Windows](https://c3neks-bot.github.io/ai-hardware-optimizer/en-ollama-slow-windows.html) before changing layer settings.
 
-If the GPU works, open **Auto-tune → Get started** in the Windows beta. Compare your baseline with the retest. Keep the original settings if they perform just as well. [Vote on benchmark history after your test](https://akateshi.gitverse.site/ai-hardware-optimizer/en-windows.html#feedback). Voting is optional and public on GitVerse. Keep your logs private.
+If the GPU works, open **Auto-tune → Get started** in the Windows beta. Compare your baseline with the retest. Keep the original settings if they perform just as well. [Vote on benchmark history after your test](https://c3neks-bot.github.io/ai-hardware-optimizer/en-windows.html#feedback). Voting is optional and public on GitVerse. Keep your logs private.
 
 ## Which GPU fits my budget?
 
-[Choose a GPU for your model](https://akateshi.gitverse.site/ai-hardware-optimizer/en-gpu-budget.html). Pick a GGUF file and a context length. Turn on daily price updates or enter your own quotes. The tool finds the lowest price with enough VRAM for one session and shows how much you would need to add if you are over budget. Check driver and runtime support separately.
+[Choose a GPU for your model](https://c3neks-bot.github.io/ai-hardware-optimizer/en-gpu-budget.html). Pick a GGUF file and a context length. Turn on daily price updates or enter your own quotes. The tool finds the lowest price with enough VRAM for one session and shows how much you would need to add if you are over budget. Check driver and runtime support separately.
 
-[RTX 3060 12 GB vs RTX 5060 8 GB for local LLMs](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-3060-vs-5060-llm.html) compares five model and context combinations. See why Qwen3 8B fits both cards at 4K and only one of them at 16K with F16 cache.
+[RTX 3060 12 GB vs RTX 5060 8 GB for local LLMs](https://c3neks-bot.github.io/ai-hardware-optimizer/en-rtx-3060-vs-5060-llm.html) compares five model and context combinations. See why Qwen3 8B fits both cards at 4K and only one of them at 16K with F16 cache.
 
-[GPU price history charts](https://akateshi.gitverse.site/ai-hardware-optimizer/en-gpu-price-history.html) show 160 observations for 13 specific boards in December 2026. Daily US and Russian market lows are separate series starting December 31. Choose a 7, 30 or 90 day window and copy the page URL to share your selection.
+[GPU price history charts](https://c3neks-bot.github.io/ai-hardware-optimizer/en-gpu-price-history.html) show 160 observations for 13 specific boards in December 2026. Daily US and Russian market lows are separate series starting December 31. Choose a 7, 30 or 90 day window and copy the page URL to share your selection.
 
 [Public price data](./feed/prices.json) · [Update history](https://github.com/c3neks-bot/ai-hardware-optimizer/actions/workflows/gpu-prices.yml). The daily job reads [IT ВСЁ](https://itvse.ru/stati/ceny-na-videokarty/) for Russian listings and [GPU Restock](https://www.gpurestock.com/agents) for US shippable offers excluding Amazon. Each market has its own date. Prices may exclude taxes and delivery. The calculator contacts GitHub for the shared price file only after you enable updates. Model choices and budgets stay on your device.
 
@@ -28,12 +30,12 @@ Choose a card to compare context lengths, GGUF weights and KV cache formats. Ope
 
 | Desktop GPU | Try this comparison |
 | --- | --- |
-| [RTX 3060 · 8/12 GB](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-3060.html) | Check a 14B model on both versions of the card. |
-| [RTX 4060 · 8 GB](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-4060-8gb.html) and [RTX 5060 · 8 GB](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-5060.html) | Compare Qwen3 8B for chat with Qwen2.5 Coder 7B for long files. |
-| [RTX 5060 Ti · 8/16 GB](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-5060-ti.html) | See how much space a 32K context leaves on the 16 GB version. |
-| [RTX 5070 · 12 GB](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-5070.html) | Compare 14B at 8K with 8B at 32K. |
-| [RTX 4090 · 24 GB](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-4090.html) | See how close 32B at 16K comes to the memory limit. |
-| [RTX 5090 · 32 GB](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-5090.html) | Compare Q4_K_M and Q5_K_M weights for a 32B model at 32K. |
+| [RTX 3060 · 8/12 GB](https://c3neks-bot.github.io/ai-hardware-optimizer/en-rtx-3060.html) | Check a 14B model on both versions of the card. |
+| [RTX 4060 · 8 GB](https://c3neks-bot.github.io/ai-hardware-optimizer/en-rtx-4060-8gb.html) and [RTX 5060 · 8 GB](https://c3neks-bot.github.io/ai-hardware-optimizer/en-rtx-5060.html) | Compare Qwen3 8B for chat with Qwen2.5 Coder 7B for long files. |
+| [RTX 5060 Ti · 8/16 GB](https://c3neks-bot.github.io/ai-hardware-optimizer/en-rtx-5060-ti.html) | See how much space a 32K context leaves on the 16 GB version. |
+| [RTX 5070 · 12 GB](https://c3neks-bot.github.io/ai-hardware-optimizer/en-rtx-5070.html) | Compare 14B at 8K with 8B at 32K. |
+| [RTX 4090 · 24 GB](https://c3neks-bot.github.io/ai-hardware-optimizer/en-rtx-4090.html) | See how close 32B at 16K comes to the memory limit. |
+| [RTX 5090 · 32 GB](https://c3neks-bot.github.io/ai-hardware-optimizer/en-rtx-5090.html) | Compare Q4_K_M and Q5_K_M weights for a 32B model at 32K. |
 
 ## Install with Scoop
 
@@ -48,15 +50,15 @@ Open **AI Hardware Optimizer** from the Start menu. This installs the same unsig
 
 ## How much time can you save?
 
-At 30 tokens/s, generating 30 replies of 600 tokens each takes 10 minutes. At 36 tokens/s it takes 8 minutes 20 seconds. [Try your own rates](https://akateshi.gitverse.site/ai-hardware-optimizer/en-speed.html#series) or select **Speed → Sequential replies** in 0.5.7. Use **Save TXT** to export results without the input logs or model responses. Estimates exclude loading, prompt processing and pauses.
+At 30 tokens/s, generating 30 replies of 600 tokens each takes 10 minutes. At 36 tokens/s it takes 8 minutes 20 seconds. [Try your own rates](https://c3neks-bot.github.io/ai-hardware-optimizer/en-speed.html#series) or select **Speed → Sequential replies** in 0.5.7. Use **Save TXT** to export results without the input logs or model responses. Estimates exclude loading, prompt processing and pauses.
 
 ## Compare Ollama and llama.cpp logs
 
-Open **Speed → Compare sets**. Paste statistics for 3–30 runs on each side. In Ollama, look for `eval rate`. In llama.cpp, use `eval time`. Prompt rates are excluded. Check the sample count **n** before saving the TXT summary. [See the Qwen3 4B retest on RTX 4060](https://akateshi.gitverse.site/ai-hardware-optimizer/en-rtx-4060-ollama-lm-studio.html#retest-057).
+Open **Speed → Compare sets**. Paste statistics for 3–30 runs on each side. In Ollama, look for `eval rate`. In llama.cpp, use `eval time`. Prompt rates are excluded. Check the sample count **n** before saving the TXT summary. [See the Qwen3 4B retest on RTX 4060](https://c3neks-bot.github.io/ai-hardware-optimizer/en-rtx-4060-ollama-lm-studio.html#retest-057).
 
 ## Run a benchmark
 
-[Compare the median speed of several runs](https://akateshi.gitverse.site/ai-hardware-optimizer/en-speed.html#series) in your browser or choose **Speed → Compare sets** in 0.5.7. Enter 3 to 30 rates per set, separated by spaces or line breaks.
+[Compare the median speed of several runs](https://c3neks-bot.github.io/ai-hardware-optimizer/en-speed.html#series) in your browser or choose **Speed → Compare sets** in 0.5.7. Enter 3 to 30 rates per set, separated by spaces or line breaks.
 
 1. Check the ZIP with `Get-FileHash AI-Hardware-Optimizer-0.5.7-beta-win-x64-en.zip`. The unsigned beta runs on Windows 10 and 11 x64 with .NET Framework 4.8. Keep Windows security protections enabled.
 2. Extract both files into a separate folder. Open `AI-Hardware-Optimizer.exe` without administrator rights. You can use the memory calculator and compare profiles with no server running.
@@ -67,7 +69,7 @@ Open **Speed → Compare sets**. Paste statistics for 3–30 runs on each side. 
 
 ## What changes with 8 GB of VRAM?
 
-[Can Qwen3 8B fit 16K tokens in 8 GB?](https://akateshi.gitverse.site/ai-hardware-optimizer/en-qwen3-8b-8gb-kv-cache.html) Compare F16 and Q8_0 in your browser. The Memory tab in 0.5.7 also lets you try Q8_0 when it would keep the selected context within your VRAM budget. This only changes the estimate.
+[Can Qwen3 8B fit 16K tokens in 8 GB?](https://c3neks-bot.github.io/ai-hardware-optimizer/en-qwen3-8b-8gb-kv-cache.html) Compare F16 and Q8_0 in your browser. The Memory tab in 0.5.7 also lets you try Q8_0 when it would keep the selected context within your VRAM budget. This only changes the estimate.
 
 On one RTX 4060, Qwen3 14B Q4_K_M needed a split between CPU and GPU. With 27 requested GPU layers and a batch of 256 in Ollama, the retest went from 12.70 to 13.11 tokens per second. That saves about 2.46 seconds per 1,000 output tokens at a constant rate. We found no repeatable gain for Qwen3 4B. Results depend on available memory, model, runtime and workload.
 
@@ -75,36 +77,38 @@ The app includes no models or engines. It uses local endpoints and does not uplo
 
 ## Explore the measurements
 
-- [Qwen3 4B vs 14B on an 8 GB RTX 4060](https://akateshi.gitverse.site/ai-hardware-optimizer/en-qwen3-4b-vs-14b.html) Compare 120 measurements in Ollama and LM Studio and estimate the wait for a reply of any length.
-- [How many LLMs fit in 8, 12, 16 and 24 GB?](https://akateshi.gitverse.site/ai-hardware-optimizer/en-vram-8-12-16-24.html) Change context length and open the matching model list.
-- [Running Qwen3 14B on an 8 GB RTX 4060](https://akateshi.gitverse.site/ai-hardware-optimizer/en-qwen3-14b-rtx-4060.html) See 60 readings from a separate manual tuning experiment.
-- [Qwen3 4B gained 2.63% with no software update](https://akateshi.gitverse.site/ai-hardware-optimizer/en-qwen3-4b-repeat.html) See how much the baseline moved.
-- [Did your local model slow down?](https://akateshi.gitverse.site/ai-hardware-optimizer/en-ollama-lm-studio-slower.html) Compare two sets of three readings in the browser.
+- [Qwen3 4B vs 14B on an 8 GB RTX 4060](https://c3neks-bot.github.io/ai-hardware-optimizer/en-qwen3-4b-vs-14b.html) Compare 120 measurements in Ollama and LM Studio and estimate the wait for a reply of any length.
+- [How many LLMs fit in 8, 12, 16 and 24 GB?](https://c3neks-bot.github.io/ai-hardware-optimizer/en-vram-8-12-16-24.html) Change context length and open the matching model list.
+- [Running Qwen3 14B on an 8 GB RTX 4060](https://c3neks-bot.github.io/ai-hardware-optimizer/en-qwen3-14b-rtx-4060.html) See 60 readings from a separate manual tuning experiment.
+- [Qwen3 4B gained 2.63% with no software update](https://c3neks-bot.github.io/ai-hardware-optimizer/en-qwen3-4b-repeat.html) See how much the baseline moved.
+- [Did your local model slow down?](https://c3neks-bot.github.io/ai-hardware-optimizer/en-ollama-lm-studio-slower.html) Compare two sets of three readings in the browser.
 - [Would you use local retest history?](https://gitverse.ru/Akateshi/ai-hardware-optimizer/issues/1) The existing poll is in Russian. React with 👍 for a one-time ₽590 purchase per PC, 👀 if the free app is enough, 🎉 if you use another tool or 👎 if you have no use for it. Reactions are public. There are no preorders.
 
 ## Русская версия
 
-Если `ollama ps` показывает **100% CPU**, [проверьте, видит ли Ollama видеокарту](https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-slow-windows.html). Когда карта заработает, откройте «Автонастройка» → «Как начать» и сравните скорость до и после повторной проверки. [После теста можно проголосовать за историю замеров](https://akateshi.gitverse.site/ai-hardware-optimizer/windows.html#feedback). Реакция на GitVerse публичная. Присылать отчёт не нужно.
+[Подобрать нейросеть под видеокарту](https://c3neks-bot.github.io/ai-hardware-optimizer/models.html) · [Рассчитать VRAM](https://c3neks-bot.github.io/ai-hardware-optimizer/vram.html) · [Подобрать видеокарту по бюджету](https://c3neks-bot.github.io/ai-hardware-optimizer/gpu-budget.html)
+
+Если `ollama ps` показывает **100% CPU**, [проверьте, видит ли Ollama видеокарту](https://c3neks-bot.github.io/ai-hardware-optimizer/ollama-slow-windows.html). Когда карта заработает, откройте «Автонастройка» → «Как начать» и сравните скорость до и после повторной проверки. [После теста можно проголосовать за историю замеров](https://c3neks-bot.github.io/ai-hardware-optimizer/windows.html#feedback). Реакция на GitVerse публичная. Присылать отчёт не нужно.
 
 **Бесплатная утилита для Windows 10 и 11 x64.** Проверьте скорость локальной модели в Ollama и LM Studio. Если модель не помещается на видеокарте, сравните, как изменится скорость при переносе разного числа слоёв на GPU.
 
-[Скачать ZIP для Windows x64](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/download/v0.5.7-beta/AI-Hardware-Optimizer-0.5.7-beta-win-x64-ru.zip) · [Релиз и контрольная сумма](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/tag/v0.5.7-beta) · [Инструкция](https://akateshi.gitverse.site/ai-hardware-optimizer/windows.html)
+[Скачать ZIP для Windows x64](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/download/v0.5.7-beta/AI-Hardware-Optimizer-0.5.7-beta-win-x64-ru.zip) · [Релиз и контрольная сумма](https://github.com/c3neks-bot/ai-hardware-optimizer/releases/tag/v0.5.7-beta) · [Инструкция](https://c3neks-bot.github.io/ai-hardware-optimizer/windows.html)
 
-[История цен на видеокарты](https://akateshi.gitverse.site/ai-hardware-optimizer/gpu-price-history.html). Посмотрите декабрьские цены 13 модификаций или выберите ежедневные минимумы в рублях и долларах. Даты без данных обозначены пунктиром.
+[История цен на видеокарты](https://c3neks-bot.github.io/ai-hardware-optimizer/gpu-price-history.html). Посмотрите декабрьские цены 13 модификаций или выберите ежедневные минимумы в рублях и долларах. Даты без данных обозначены пунктиром.
 
-[Выбрать видеокарту под модель и бюджет](https://akateshi.gitverse.site/ai-hardware-optimizer/gpu-budget.html). Проверьте, как длина контекста влияет на объём памяти и цену. Можно сравнить только свои предложения, в том числе с вторичного рынка.
+[Выбрать видеокарту под модель и бюджет](https://c3neks-bot.github.io/ai-hardware-optimizer/gpu-budget.html). Проверьте, как длина контекста влияет на объём памяти и цену. Можно сравнить только свои предложения, в том числе с вторичного рынка.
 
-[RTX 3060 12 ГБ или RTX 5060 8 ГБ для локальных нейросетей?](https://akateshi.gitverse.site/ai-hardware-optimizer/rtx-3060-vs-5060-llm.html) Сравните, сколько памяти останется для Qwen3 и Qwen2.5 Coder. В калькуляторе можно включить ежедневное обновление цен с GitHub. Бюджет и ваши цены остаются в браузере.
+[RTX 3060 12 ГБ или RTX 5060 8 ГБ для локальных нейросетей?](https://c3neks-bot.github.io/ai-hardware-optimizer/rtx-3060-vs-5060-llm.html) Сравните, сколько памяти останется для Qwen3 и Qwen2.5 Coder. В калькуляторе можно включить ежедневное обновление цен с GitHub. Бюджет и ваши цены остаются в браузере.
 
-[Подобрать модель под свой ПК](https://akateshi.gitverse.site/ai-hardware-optimizer/models.html). Укажите видеокарту, объём ОЗУ и задачу. Сайт покажет расчётный запас памяти и предложит настройки. Если ищете конкретную модель, введите её название.
+[Подобрать модель под свой ПК](https://c3neks-bot.github.io/ai-hardware-optimizer/models.html). Укажите видеокарту, объём ОЗУ и задачу. Сайт покажет расчётный запас памяти и предложит настройки. Если ищете конкретную модель, введите её название.
 
 ### Сколько времени можно сэкономить
 
-На 30 ответов по 600 токенов при 30 ток/с уйдёт 10 минут, при 36 ток/с — 8 минут 20 секунд. [Подставьте свои замеры](https://akateshi.gitverse.site/ai-hardware-optimizer/speed.html#series) или выберите «Скорость» → «Ответов подряд». Кнопка «Сохранить TXT» запишет результаты без исходных логов и ответов модели. Оценка не учитывает загрузку, обработку запроса и паузы.
+На 30 ответов по 600 токенов при 30 ток/с уйдёт 10 минут, при 36 ток/с — 8 минут 20 секунд. [Подставьте свои замеры](https://c3neks-bot.github.io/ai-hardware-optimizer/speed.html#series) или выберите «Скорость» → «Ответов подряд». Кнопка «Сохранить TXT» запишет результаты без исходных логов и ответов модели. Оценка не учитывает загрузку, обработку запроса и паузы.
 
 ### Как сравнить логи Ollama и llama.cpp
 
-Откройте «Скорость» → «Серии замеров». Вставьте в каждое поле статистику 3–30 запусков. Программа извлечёт скорость генерации из строк `eval rate` или `eval time` и пропустит `prompt eval`. Сверьте число замеров **n** перед сохранением TXT. [Повторная проверка Qwen3 4B на RTX 4060](https://akateshi.gitverse.site/ai-hardware-optimizer/rtx-4060-ollama-lm-studio.html#retest-057).
+Откройте «Скорость» → «Серии замеров». Вставьте в каждое поле статистику 3–30 запусков. Программа извлечёт скорость генерации из строк `eval rate` или `eval time` и пропустит `prompt eval`. Сверьте число замеров **n** перед сохранением TXT. [Повторная проверка Qwen3 4B на RTX 4060](https://c3neks-bot.github.io/ai-hardware-optimizer/rtx-4060-ollama-lm-studio.html#retest-057).
 
 ### Как проверить свою модель
 
@@ -119,13 +123,17 @@ The app includes no models or engines. It uses local endpoints and does not uplo
 
 ### Калькуляторы и примеры
 
-- [Сравнить медианы скорости до и после настройки](https://akateshi.gitverse.site/ai-hardware-optimizer/speed.html#series). В 0.5.7 откройте «Скорость» → «Серии замеров».
+- [Сравнить медианы скорости до и после настройки](https://c3neks-bot.github.io/ai-hardware-optimizer/speed.html#series). В 0.5.7 откройте «Скорость» → «Серии замеров».
 
-- [Как сохранить контекст 16K у Qwen3 8B на 8 ГБ](https://akateshi.gitverse.site/ai-hardware-optimizer/qwen3-8b-8gb-kv-cache.html). Сравните кэш F16 и Q8_0. В версии 0.5.7 это можно сделать на вкладке «Память» без изменения настроек движка.
+- [Как сохранить контекст 16K у Qwen3 8B на 8 ГБ](https://c3neks-bot.github.io/ai-hardware-optimizer/qwen3-8b-8gb-kv-cache.html). Сравните кэш F16 и Q8_0. В версии 0.5.7 это можно сделать на вкладке «Память» без изменения настроек движка.
 
-- [Qwen3 4B и 14B на RTX 4060 с 8 ГБ памяти](https://akateshi.gitverse.site/ai-hardware-optimizer/qwen3-4b-vs-14b.html) Сравните результаты 120 замеров в двух движках и рассчитайте время генерации своего ответа.
-- [Сколько видеопамяти нужно для GGUF](https://akateshi.gitverse.site/ai-hardware-optimizer/vram.html)
-- [Модели для RTX 4060 с 8 ГБ](https://akateshi.gitverse.site/ai-hardware-optimizer/rtx-4060-8gb.html)
-- [Qwen3 14B на RTX 4060. Результаты замеров версии 0.4](https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-lm-studio-speed.html)
-- [Сравнить по три замера после обновления движка](https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-lm-studio-slower.html)
+- [Qwen3 4B и 14B на RTX 4060 с 8 ГБ памяти](https://c3neks-bot.github.io/ai-hardware-optimizer/qwen3-4b-vs-14b.html) Сравните результаты 120 замеров в двух движках и рассчитайте время генерации своего ответа.
+- [Сколько видеопамяти нужно для GGUF](https://c3neks-bot.github.io/ai-hardware-optimizer/vram.html)
+- [Модели для RTX 4060 с 8 ГБ](https://c3neks-bot.github.io/ai-hardware-optimizer/rtx-4060-8gb.html)
+- [Qwen3 14B на RTX 4060. Результаты замеров версии 0.4](https://c3neks-bot.github.io/ai-hardware-optimizer/ollama-lm-studio-speed.html)
+- [Сравнить по три замера после обновления движка](https://c3neks-bot.github.io/ai-hardware-optimizer/ollama-lm-studio-slower.html)
 - [Голосование о повторной проверке с историей](https://gitverse.ru/Akateshi/ai-hardware-optimizer/issues/1)
+
+### Other site addresses · Другие адреса сайта
+
+GitVerse Pages · [English](https://akateshi.gitverse.site/ai-hardware-optimizer/en-index.html) · [Русский](https://akateshi.gitverse.site/ai-hardware-optimizer/index.html)
