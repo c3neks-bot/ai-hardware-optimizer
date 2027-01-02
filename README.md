@@ -81,7 +81,7 @@ The app includes no models or engines. It uses local endpoints and does not uplo
 
 ## Explore the measurements
 
-- [Qwen3 4B vs 14B on an 8 GB RTX 4060](https://c3neks-bot.github.io/ai-hardware-optimizer/en-qwen3-4b-vs-14b.html) Compare 120 measurements in Ollama and LM Studio and estimate the wait for a reply of any length.
+- [Qwen3 4B vs 14B on an 8 GB RTX 4060](https://c3neks-bot.github.io/ai-hardware-optimizer/en-qwen3-4b-vs-14b.html) Estimate reply time from 120 measurements in Ollama and LM Studio. [Download the eight-run summary as CSV](https://c3neks-bot.github.io/ai-hardware-optimizer/rtx-4060-qwen3-4b-14b.csv).
 - [How many LLMs fit in 8, 12, 16 and 24 GB?](https://c3neks-bot.github.io/ai-hardware-optimizer/en-vram-8-12-16-24.html) Change context length and open the matching model list.
 - [Running Qwen3 14B on an 8 GB RTX 4060](https://c3neks-bot.github.io/ai-hardware-optimizer/en-qwen3-14b-rtx-4060.html) See 60 readings from a separate manual tuning experiment.
 - [Qwen3 4B gained 2.63% with no software update](https://c3neks-bot.github.io/ai-hardware-optimizer/en-qwen3-4b-repeat.html) See how much the baseline moved.
@@ -136,7 +136,7 @@ The app includes no models or engines. It uses local endpoints and does not uplo
 - [Калькулятор VRAM для LM Studio](https://c3neks-bot.github.io/ai-hardware-optimizer/lm-studio.html#compare). Сравните окна от 4K до 32K для 20 моделей и поделитесь ссылкой на расчёт.
 - [Как сохранить контекст 16K у Qwen3 8B на 8 ГБ](https://c3neks-bot.github.io/ai-hardware-optimizer/qwen3-8b-8gb-kv-cache.html). Сравните кэш F16 и Q8_0. В версии 0.5.7 это можно сделать на вкладке «Память» без изменения настроек движка.
 
-- [Qwen3 4B и 14B на RTX 4060 с 8 ГБ памяти](https://c3neks-bot.github.io/ai-hardware-optimizer/qwen3-4b-vs-14b.html) Сравните результаты 120 замеров в двух движках и рассчитайте время генерации своего ответа.
+- [Qwen3 4B и 14B на RTX 4060 с 8 ГБ памяти](https://c3neks-bot.github.io/ai-hardware-optimizer/qwen3-4b-vs-14b.html) Рассчитайте время ответа по результатам 120 замеров в двух движках. [Скачать сводку по восьми запускам в CSV](https://c3neks-bot.github.io/ai-hardware-optimizer/rtx-4060-qwen3-4b-14b.csv).
 - [Сколько видеопамяти нужно для GGUF](https://c3neks-bot.github.io/ai-hardware-optimizer/vram.html)
 - [Модели для RTX 4060 с 8 ГБ](https://c3neks-bot.github.io/ai-hardware-optimizer/rtx-4060-8gb.html)
 - [Qwen3 14B на RTX 4060. Результаты замеров версии 0.4](https://c3neks-bot.github.io/ai-hardware-optimizer/ollama-lm-studio-speed.html)
