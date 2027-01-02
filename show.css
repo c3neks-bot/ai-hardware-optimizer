@@ -153,3 +153,14 @@ footer{margin:0;border:0}
 }
 @media(max-width:380px){.ruler .micro{font-size:.69rem}.micro{letter-spacing:.04em}.art{margin-top:15px}.sheet .spread{flex-wrap:wrap}#matrix{gap:3px}}
 
+
+.reading{border-top:2px solid var(--ink);padding:clamp(28px,4vw,60px) 0;margin-top:clamp(40px,7vw,100px)}
+.reading h2{font-size:clamp(2rem,4vw,4rem);margin:0 0 .95em;letter-spacing:-.05em;line-height:1.04}
+.reading>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,54px)}
+.reading h3{margin:0 0 16px;letter-spacing:-.035em;font-weight:600;line-height:1.16;font-size:clamp(1.25rem,1.65vw,1.65rem)}
+.reading h3 span{display:block;font:normal .85rem var(--mono);letter-spacing:.03em;margin-bottom:12px}
+.reading h3 span:before{content:"";display:inline-block;background:var(--orange);width:8px;height:8px;margin-right:8px}
+.reading a{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;color:var(--ink);font-size:1rem;line-height:1.38;text-decoration:none}
+.reading a:after{content:"\2192";font:1.1rem var(--mono)}
+.reading a:hover,.reading a:focus-visible{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--orange)}
+@media(max-width:940px){.reading>div{grid-template-columns:1fr}.reading h3 span{display:inline;margin-right:10px}.reading a{padding:12px 0}}
