@@ -4,21 +4,21 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
 <title>Qwen3 14B на RTX 4060 8 ГБ — скорость и настройки Ollama и LM Studio</title>
-<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/qwen3-14b-rtx-4060.html">
-<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-qwen3-14b-rtx-4060.html">
-<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/qwen3-14b-rtx-4060.html">
-<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/qwen3-14b-rtx-4060.html">
+<link rel="alternate" hreflang="ru" href="https://c3neks-bot.github.io/ai-hardware-optimizer/qwen3-14b-rtx-4060.html">
+<link rel="alternate" hreflang="en" href="https://c3neks-bot.github.io/ai-hardware-optimizer/en-qwen3-14b-rtx-4060.html">
+<link rel="alternate" hreflang="x-default" href="https://c3neks-bot.github.io/ai-hardware-optimizer/qwen3-14b-rtx-4060.html">
+<link rel="canonical" href="https://c3neks-bot.github.io/ai-hardware-optimizer/qwen3-14b-rtx-4060.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AI Hardware Optimizer">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Qwen3 14B на RTX 4060 8 ГБ — скорость и настройки Ollama и LM Studio">
 <meta property="og:description" content="Qwen3 14B Q4_K_M занимает 8,38 ГиБ. Проверили на RTX 4060, как разделить модель между GPU и CPU и сколько токенов в секунду это даёт.">
-<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/qwen3-14b-rtx-4060.html">
+<meta property="og:url" content="https://c3neks-bot.github.io/ai-hardware-optimizer/qwen3-14b-rtx-4060.html">
 <meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
 <meta property="og:image:alt" content="Видеокарта в разборе">
 <link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./catalog.js" integrity="sha384-MMaKmSqarvQMFZEyBOOoc+I9FoDdEC6i2wqdZALMha327mZz7kXkiQcAWBiZKf32"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./app.js" integrity="sha384-L2CWvbw6+2MwIvC5+VJu814yYRVEzdI5ET+3SpuXvPDUGtzNuJ9caNTjxV0k3nRE"></script><link rel="stylesheet" href="./bench.css" integrity="sha384-UrYFEe42vA0jNSuSyTq4lG7APGwxY7QJorJdpHW0eLmAkprwZfVRhTb4/g/m5BZu"></head>
-<body data-page="method"><a href="#main" class="skip">К содержимому</a><header><div class="wrap top"><a href="./index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<body data-page="method"><a href="#main" class="skip">К содержимому</a><header><div class="wrap top"><a href="./" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
 <nav id="nav" aria-label="Разделы"><a href="./models.html" >Подбор моделей</a><a href="./vram.html" >Калькулятор VRAM</a><a href="./speed.html" >Скорость</a><a href="./guides.html" >Инструкции</a></nav>
 <div class="headTools"><a id="switchLanguage" lang="en" hreflang="en" class="locale" href="./en-qwen3-14b-rtx-4060.html" aria-label="English" title="English">EN</a><button id="saved" class="quiet" title="Избранное" aria-label="Избранное"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Избранное</span><b id="savedCount" hidden></b></button>
 </div><button id="menu" class="square" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
