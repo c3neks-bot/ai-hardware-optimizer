@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Will Qwen3 8B fit on an RTX 4060? Compare F16 and Q8_0 cache memory from 2K to 32K tokens for three GGUF files and choose a VRAM reserve."><meta name="theme-color" content="#f8f9f6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
+<title>Qwen3 8B on 8 GB VRAM — 16K context and Q8_0 KV cache</title>
+<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/qwen3-8b-8gb-kv-cache.html">
+<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-qwen3-8b-8gb-kv-cache.html">
+<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/qwen3-8b-8gb-kv-cache.html">
+<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-qwen3-8b-8gb-kv-cache.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Hardware Optimizer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Qwen3 8B on 8 GB VRAM — 16K context and Q8_0 KV cache">
+<meta property="og:description" content="Will Qwen3 8B fit on an RTX 4060? Compare F16 and Q8_0 cache memory from 2K to 32K tokens for three GGUF files and choose a VRAM reserve.">
+<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/en-qwen3-8b-8gb-kv-cache.html">
+<meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
+<meta property="og:image:alt" content="Exploded view of a graphics card">
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./en-catalog.js" integrity="sha384-vy23xBCJzj7jD9Rc5jrwfdJrJbisxQFcEfRljvIZ5lum3qVf/xFrq5hiKRBmMEI4"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./en-app.js" integrity="sha384-pp84zW9SURCDiZH/1Y8r40stwAUQl2hYTIbtSIm7X46nSbUu+Wx04Si3HdSUcJoD"></script><link rel="stylesheet" href="./bench.css" integrity="sha384-UrYFEe42vA0jNSuSyTq4lG7APGwxY7QJorJdpHW0eLmAkprwZfVRhTb4/g/m5BZu"><link rel="stylesheet" href="./cache-room.css" integrity="sha384-dFdESqRcNMq0bCG5wEC+S8Yhl8+bnbo3uRPplqjrvMdxraDwZhuGQ3ZKlxbOOY8j"><script defer src="./cache-room.js" integrity="sha384-vFMx1gL9tS6NvDoztKoudmvGJ93i0s0sm5BdtJ4Rh5UlOhs+SJruv/OT2rWuKZ46"></script></head>
+<body data-page="method"><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="./en-index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<nav id="nav" aria-label="Navigation"><a href="./en-models.html" >Model finder</a><a href="./en-vram.html" >VRAM calculator</a><a href="./en-speed.html" >Speed</a><a href="./en-guides.html" >Guides</a></nav>
+<div class="headTools"><a id="switchLanguage" lang="ru" hreflang="ru" class="locale" href="./qwen3-8b-8gb-kv-cache.html" aria-label="Русский" title="Русский">RU</a><button id="saved" class="quiet" title="Saved" aria-label="Saved"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Saved</span><b id="savedCount" hidden></b></button>
+</div><button id="menu" class="square" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="main" class="wrap"><noscript>Enable JavaScript to use the calculators.</noscript><article class="article"><div class="intro"><h1>Can Qwen3 8B fit 16K tokens in 8 GB of VRAM?</h1><p>With Q4_K_M weights and an F16 cache, the estimate is <strong>8.43 GiB</strong>. Keep all 16,384 tokens and switch only the cache to Q8_0 to bring it down to <strong>7.38 GiB</strong>. Both estimates include 1 GiB for other apps and a 0.5 GiB engine buffer.</p></div>
+<p class="note">Estimate for one session on an RTX 4060. The engine and other apps affect actual usage.</p>
+<h2>Compare the two cache formats</h2>
+<div class="room"><div class="room-options">
+<label>GGUF<select id="roomQuant"><option value="Q4_K_M" selected>Q4_K_M</option><option value="Q5_K_M">Q5_K_M</option><option value="Q8_0">Q8_0</option></select></label>
+<label>Context<select id="roomLength"><option value="2048">2048</option><option value="4096">4096</option><option value="8192">8192</option><option value="16384" selected>16384</option><option value="32768">32768</option></select></label>
+<label>Reserve, GiB<select id="roomReserve"><option value="0.5">0.5</option><option value="1" selected>1</option><option value="1.5">1.5</option><option value="2">2</option><option value="3">3</option></select></label></div>
+<div class="room-cards"><div id="room0"><b>KV · F16</b><strong>—</strong><progress max="8" value="0" aria-label="VRAM F16"></progress><span></span><a href="./en-vram.html">Open estimate · F16</a></div><div id="room1"><b>KV · Q8_0</b><strong>—</strong><progress max="8" value="0" aria-label="VRAM Q8_0"></progress><span></span><a href="./en-vram.html">Open estimate · Q8_0</a></div></div><p role="status" id="roomAnswer"></p></div>
+<h2>Memory estimates for Q4_K_M</h2>
+<p>This reference table fixes the file at 4.68 GiB, the reserve at 1 GiB and the buffer at 0.5 GiB. Both columns show the total in GiB.</p>
+<div class="benchWrap" role="region" aria-label="Qwen3 8B VRAM" tabindex="0"><table class="bench"><thead><tr><th scope="col">Tokens</th><th scope="col">KV F16</th><th scope="col">KV Q8_0</th></tr></thead><tbody><tr><th scope="row">2,048</th><td>6.46</td><td>6.33</td></tr><tr><th scope="row">4,096</th><td>6.74</td><td>6.48</td></tr><tr><th scope="row">8,192</th><td>7.31</td><td>6.78</td></tr><tr><th scope="row">16,384</th><td>8.43</td><td>7.38</td></tr><tr><th scope="row">32,768</th><td>10.68</td><td>8.57</td></tr></tbody></table></div>
+<h2>Why does the same file need different amounts of VRAM?</h2>
+<p>The weights determine the file size. The context also needs memory. <a href="https://huggingface.co/Qwen/Qwen3-8B/blob/main/config.json">Qwen3 8B</a> has 36 layers, 8 KV heads and a head dimension of 128. With F16 keys and values each token takes 144 KiB, so every extra 4,096 tokens add 576 MiB.</p>
+<p>The <a href="https://huggingface.co/unsloth/Qwen3-8B-GGUF/tree/main">Q8_0 file</a> weighs about 8.11 GiB on its own. Shrinking the cache cannot fit all those weights in 8 GiB. Try Q4_K_M or keep part of the model in system RAM.</p>
+<h2>What to check in Ollama</h2>
+<p>The <a href="https://docs.ollama.com/faq">Ollama FAQ</a> says cache quantization requires Flash Attention. OLLAMA_KV_CACHE_TYPE affects all models. Check support and compare answers on the same long prompt before settling on a format. To keep F16, start with 8,192 tokens.</p>
+<div class="links"><a class="dark" href="./en-windows.html">Check your GGUF on Windows</a><a href="./en-ollama-context-8gb.html">Ollama measurements</a><a href="./en-method.html">Method</a></div></article></main>
+<footer><div class="wrap"><span>AI Hardware Optimizer</span><a href="./en-method.html">Method</a><a href="./en-guides.html">Guides</a><span>Calculations run in your browser</span><a href="./en-method.html#privacy">Site data</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBody"><button aria-label="Close" class="square" id="dismiss"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="inside"></div></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reserve memory for another app and check how that affects response time."><meta name="theme-color" content="#f8f9f6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
+<title>How to leave VRAM free in llama.cpp — AI Hardware Optimizer</title>
+<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/llama-cpp.html">
+<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-llama-cpp.html">
+<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/llama-cpp.html">
+<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-llama-cpp.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Hardware Optimizer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How to leave VRAM free in llama.cpp — AI Hardware Optimizer">
+<meta property="og:description" content="Reserve memory for another app and check how that affects response time.">
+<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/en-llama-cpp.html">
+<meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
+<meta property="og:image:alt" content="Exploded view of a graphics card">
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./en-catalog.js" integrity="sha384-vy23xBCJzj7jD9Rc5jrwfdJrJbisxQFcEfRljvIZ5lum3qVf/xFrq5hiKRBmMEI4"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./en-app.js" integrity="sha384-pp84zW9SURCDiZH/1Y8r40stwAUQl2hYTIbtSIm7X46nSbUu+Wx04Si3HdSUcJoD"></script></head>
+<body data-page="llama-cpp"><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="./en-index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<nav id="nav" aria-label="Navigation"><a href="./en-models.html" >Model finder</a><a href="./en-vram.html" >VRAM calculator</a><a href="./en-speed.html" >Speed</a><a href="./en-guides.html" aria-current="page">Guides</a></nav>
+<div class="headTools"><a id="switchLanguage" lang="ru" hreflang="ru" class="locale" href="./llama-cpp.html" aria-label="Русский" title="Русский">RU</a><button id="saved" class="quiet" title="Saved" aria-label="Saved"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Saved</span><b id="savedCount" hidden></b></button>
+</div><button id="menu" class="square" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="main" class="wrap"><noscript>Enable JavaScript to use the calculators.</noscript><article class="article"><a href="./en-guides.html">All guides</a><div class="intro"><h1>Leave room in VRAM with llama.cpp</h1><p>Reserve memory for another app and check how that affects response time.</p></div>
+<h2>Check your build</h2><p>In the folder containing llama-server, check whether your build supports automatic fitting. The example uses PowerShell.</p>
+<pre>.\llama-server.exe --help | Select-String "fit"</pre>
+<h2>Choose how much memory to leave free</h2><p>If your build supports --fit and --fit-target, replace MODEL.gguf with the path to your file. This starts a local server with a 4,096-token context and aims to leave 1,536 MiB (1.5 GiB) free. The site does not run this command.</p>
+<pre>.\llama-server.exe -m "MODEL.gguf" -c 4096 --fit on --fit-target 1536</pre>
+<p>Actual usage may exceed that target. Manually specified settings can limit automatic fitting. Check dedicated and shared GPU memory in Task Manager during generation.</p>
+<h2>Repeat the test</h2><p>Stop your test server with Ctrl+C and run it with a different target. Use the same prompt, context length, model and background workload. If generation slows sharply, check available RAM and paging as well.</p>
+<p>Source · <a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md">llama-server options</a>.</p><div class="links"><a class="dark" href="./en-vram.html">Calculate VRAM</a><a class="quiet" href="./en-speed.html">Compare speeds</a></div><h2>How do you read eval time in llama.cpp?</h2><p>Our common_perf_print line showed an eval time of 1,391.02 ms for 63 runs. Divide 63 by 1.39102 seconds to get 45.29 tok/s. The same value appears at the end of the line. Prompt eval time measures prompt processing.</p><p>This is a single log example. To compare configurations, use the same prompt and model for at least three measurements per configuration.</p><div class="links"><a href="./en-windows.html">Parse logs in 0.5.7 for Windows</a></div></article></main>
+<footer><div class="wrap"><span>AI Hardware Optimizer</span><a href="./en-method.html">Method</a><a href="./en-guides.html">Guides</a><span>Calculations run in your browser</span><a href="./en-method.html#privacy">Site data</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBody"><button aria-label="Close" class="square" id="dismiss"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="inside"></div></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>

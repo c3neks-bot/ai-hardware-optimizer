@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Check GPU detection in server.log, compare two local models and separate a VRAM limit from a slow first reply."><meta name="theme-color" content="#f8f9f6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
+<title>Why does Ollama show 100% CPU on Windows? — AI Hardware Optimizer</title>
+<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-slow-windows.html">
+<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-ollama-slow-windows.html">
+<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-slow-windows.html">
+<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-ollama-slow-windows.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Hardware Optimizer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Why does Ollama show 100% CPU on Windows? — AI Hardware Optimizer">
+<meta property="og:description" content="Check GPU detection in server.log, compare two local models and separate a VRAM limit from a slow first reply.">
+<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/en-ollama-slow-windows.html">
+<meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
+<meta property="og:image:alt" content="Exploded view of a graphics card">
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./en-catalog.js" integrity="sha384-vy23xBCJzj7jD9Rc5jrwfdJrJbisxQFcEfRljvIZ5lum3qVf/xFrq5hiKRBmMEI4"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./en-app.js" integrity="sha384-pp84zW9SURCDiZH/1Y8r40stwAUQl2hYTIbtSIm7X46nSbUu+Wx04Si3HdSUcJoD"></script><link rel="stylesheet" href="./bench.css" integrity="sha384-UrYFEe42vA0jNSuSyTq4lG7APGwxY7QJorJdpHW0eLmAkprwZfVRhTb4/g/m5BZu"><link rel="stylesheet" href="./fit.css" integrity="sha384-4N5j8QQj81tAYX+rpM53eJTE32w9rIYBPcm90JA69XDraAAW3uxif2/4CS1bNlc3"></head>
+<body data-page="method"><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="./en-index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<nav id="nav" aria-label="Navigation"><a href="./en-models.html" >Model finder</a><a href="./en-vram.html" >VRAM calculator</a><a href="./en-speed.html" >Speed</a><a href="./en-guides.html" >Guides</a></nav>
+<div class="headTools"><a id="switchLanguage" lang="ru" hreflang="ru" class="locale" href="./ollama-slow-windows.html" aria-label="Русский" title="Русский">RU</a><button id="saved" class="quiet" title="Saved" aria-label="Saved"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Saved</span><b id="savedCount" hidden></b></button>
+</div><button id="menu" class="square" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="main" class="wrap"><noscript>Enable JavaScript to use the calculators.</noscript><article class="article"><div class="intro"><h1>Why does Ollama show 100% CPU on Windows?</h1><p>Even on a PC with an RTX card, Ollama can load the entire model into system RAM. A smaller model on the same PC can help you find out why.</p></div>
+<h2>Check where Ollama loaded the model</h2>
+<p>Send a short prompt to an installed local model. While it replies, open PowerShell on the same PC and run this command.</p><pre>ollama ps</pre>
+<p>Find your model under NAME. If the table is empty, check that your chat and terminal point to the same server. PROCESSOR describes where Ollama placed the model. The percentage tells you nothing about current chip utilization.</p>
+<h2>100% CPU even with a small model</h2>
+<p>Run <code>ollama list</code> to see what you already have. If a smaller model is available, wait for the first to unload and try the same short prompt and context length. If both stay on CPU, check <a href="https://docs.ollama.com/gpu">GPU support and driver requirements</a>.</p>
+<p>For a standard Windows installation, open the server log in Notepad from PowerShell.</p>
+<pre>notepad "$env:LOCALAPPDATA\Ollama\server.log"</pre>
+<p>Look near the time you loaded the model. Search for your GPU name, CUDA on NVIDIA cards, or a GPU initialization error. Layer tuning cannot fix a GPU detection failure. Keep the log private as it may contain local paths.</p>
+<h2>Small model on GPU, larger one on CPU or CPU/GPU</h2>
+<p>Ollama can use your GPU for at least one model. Test the memory limit on the larger one. For example, try a short chat at 4,096 tokens instead of 8,192. Keep the model file unchanged and run <code>ollama ps</code> again. A higher GPU share suggests context size affected placement. Check that long documents still fit before keeping the shorter context.</p>
+<div class="links"><a href="./en-vram.html">Check VRAM headroom</a><a href="./en-ollama-context-8gb.html">Compare three context sizes on 8 GB</a></div>
+<h2>100% GPU but replies still feel slow</h2>
+<p>Time the wait for the first word separately from generation. A long pause on the first request alone is a reason to check load time. If every reply streams slowly, compare <a href="./en-ollama.html">eval rate</a> across three warm runs. Keep the prompt and model fixed. Use the <a href="./en-speed.html#series">median calculator</a> to compare the middle result of each set.</p>
+<h2>Compare settings on your own PC</h2>
+<p>The free Windows x64 beta tests three configurations and retests the best candidate. Open Auto-tune → Get started, select Ollama and pick your installed model. Compare tokens per second before and after. Keep your original settings if there is no gain.</p>
+<div class="links"><a class="dark" href="./en-windows.html">Benchmark on Windows</a><a href="./en-qwen3-14b-rtx-4060.html">Qwen3 14B · RTX 4060</a></div><p class="note">Ollama · <a href="https://docs.ollama.com/faq">FAQ</a> · <a href="https://docs.ollama.com/windows">Windows</a> · <a href="https://docs.ollama.com/context-length">Context length</a></p></article></main>
+<footer><div class="wrap"><span>AI Hardware Optimizer</span><a href="./en-method.html">Method</a><a href="./en-guides.html">Guides</a><span>Calculations run in your browser</span><a href="./en-method.html#privacy">Site data</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBody"><button aria-label="Close" class="square" id="dismiss"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="inside"></div></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>

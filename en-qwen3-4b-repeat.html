@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="60 measurements of Qwen3 4B Q4_K_M on an 8 GB RTX 4060. Compare profiles and see why a 2.63% change between runs can be misleading."><meta name="theme-color" content="#f8f9f6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
+<title>Qwen3 4B on an RTX 4060 — retesting Ollama and LM Studio speed</title>
+<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/qwen3-4b-repeat.html">
+<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-qwen3-4b-repeat.html">
+<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/qwen3-4b-repeat.html">
+<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-qwen3-4b-repeat.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Hardware Optimizer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Qwen3 4B on an RTX 4060 — retesting Ollama and LM Studio speed">
+<meta property="og:description" content="60 measurements of Qwen3 4B Q4_K_M on an 8 GB RTX 4060. Compare profiles and see why a 2.63% change between runs can be misleading.">
+<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/en-qwen3-4b-repeat.html">
+<meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
+<meta property="og:image:alt" content="Exploded view of a graphics card">
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./en-catalog.js" integrity="sha384-vy23xBCJzj7jD9Rc5jrwfdJrJbisxQFcEfRljvIZ5lum3qVf/xFrq5hiKRBmMEI4"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./en-app.js" integrity="sha384-pp84zW9SURCDiZH/1Y8r40stwAUQl2hYTIbtSIm7X46nSbUu+Wx04Si3HdSUcJoD"></script><link rel="stylesheet" href="./bench.css" integrity="sha384-UrYFEe42vA0jNSuSyTq4lG7APGwxY7QJorJdpHW0eLmAkprwZfVRhTb4/g/m5BZu"></head>
+<body data-page="method"><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="./en-index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<nav id="nav" aria-label="Navigation"><a href="./en-models.html" >Model finder</a><a href="./en-vram.html" >VRAM calculator</a><a href="./en-speed.html" >Speed</a><a href="./en-guides.html" >Guides</a></nav>
+<div class="headTools"><a id="switchLanguage" lang="ru" hreflang="ru" class="locale" href="./qwen3-4b-repeat.html" aria-label="Русский" title="Русский">RU</a><button id="saved" class="quiet" title="Saved" aria-label="Saved"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Saved</span><b id="savedCount" hidden></b></button>
+</div><button id="menu" class="square" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="main" class="wrap"><noscript>Enable JavaScript to use the calculators.</noscript><article class="article"><div class="intro"><h1>Qwen3 4B on an RTX 4060. Where did the extra 2.63% come from?</h1>
+<p>We measured 83.32 tok/s in Ollama, then 85.51 with exactly the same settings. If we had installed an update in between, it would have been tempting to give it all the credit. We had changed no software.</p></div>
+<p class="note">December 29, 2026 · RTX 4060 8 GB · Ryzen 7 7800X3D · 32 GB RAM · Windows</p>
+<h2>Four runs, 60 measurements</h2>
+<p>We ran the same test twice in each engine. We measured the default profile at the start and end of each run, tried two alternatives in between and retested the faster one. Every speed in the table is the median of three replies after a separate warm-up.</p>
+<div class="benchWrap"><table class="bench"><thead><tr><th scope="col">Run</th><th scope="col">Free MiB</th><th scope="col">Default</th><th scope="col">Candidate¹</th><th scope="col">Default¹</th></tr></thead><tbody>
+<tr><th scope="row">Ollama · 1</th><td>6960</td><td>85.44</td><td>82.88</td><td>83.32</td></tr>
+<tr><th scope="row">Ollama · 2</th><td>6989</td><td>83.16</td><td>83.38</td><td>85.51</td></tr>
+<tr><th scope="row">LM Studio · 1</th><td>6928</td><td>82.66</td><td>82.74</td><td>81.98</td></tr>
+<tr><th scope="row">LM Studio · 2</th><td>6938</td><td>82.72</td><td>82.81</td><td>82.88</td></tr>
+</tbody></table></div>
+<p class="note">¹ Retest within a run. Rates are in tok/s. Free VRAM was measured before each run. Percentages use unrounded readings.</p>
+<h2>How much time is that?</h2>
+<p>Compare the last column for each pair. The 2.63% rise in Ollama would save about 0.31 seconds per thousand tokens. In LM Studio the change from 81.98 to 82.88 tok/s would save about 0.13 seconds. This estimate excludes model loading and prompt processing.</p>
+<p>In our second Ollama run the default beat the candidate. In LM Studio a small initial gain disappeared on the next run. No profile met our threshold for a repeatable advantage. We kept the defaults.</p>
+<h2>How to repeat the test</h2>
+<ol><li>Use the same Qwen3 4B Q4_K_M file. We used 4,096 context tokens, temperature 0 and 128 output tokens per reading. Our short synthetic prompt asked for a sequence of integers.</li>
+<li>In Ollama 0.40.26, compare four and eight threads with a batch size of 256. In LM Studio we used llmster 0.1.6-1 to compare Flash Attention and a batch of 256 with Flash off and a batch of 512.</li>
+<li>Save the report, let the server go idle and repeat the test. Compare the final default set from each report. If the difference is small, repeat both sets before changing settings.</li></ol>
+<p>These measurements came from local testing of version 0.6. Its history feature is still in development. In the free 0.5 series you can run two separate tests and compare the reports manually. Results depend on the model and workload. This test cannot predict which engine will be faster on another PC.</p>
+<div class="links"><a class="dark" href="./en-windows.html">Download the free beta</a><a href="./en-ollama-lm-studio-slower.html">Compare my readings</a><a href="./en-ollama-lm-studio-speed.html">What happened with Qwen3 14B?</a></div>
+</article></main>
+<footer><div class="wrap"><span>AI Hardware Optimizer</span><a href="./en-method.html">Method</a><a href="./en-guides.html">Guides</a><span>Calculations run in your browser</span><a href="./en-method.html#privacy">Site data</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBody"><button aria-label="Close" class="square" id="dismiss"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="inside"></div></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>

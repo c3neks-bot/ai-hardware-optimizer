@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Поместится ли Qwen3 8B на RTX 4060? Сравните память с кэшем F16 и Q8_0 для контекста от 2K до 32K с учётом размера GGUF и запаса VRAM."><meta name="theme-color" content="#f8f9f6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
+<title>Qwen3 8B на 8 ГБ VRAM — контекст 16K и KV-кэш Q8_0</title>
+<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/qwen3-8b-8gb-kv-cache.html">
+<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-qwen3-8b-8gb-kv-cache.html">
+<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/qwen3-8b-8gb-kv-cache.html">
+<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/qwen3-8b-8gb-kv-cache.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Hardware Optimizer">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Qwen3 8B на 8 ГБ VRAM — контекст 16K и KV-кэш Q8_0">
+<meta property="og:description" content="Поместится ли Qwen3 8B на RTX 4060? Сравните память с кэшем F16 и Q8_0 для контекста от 2K до 32K с учётом размера GGUF и запаса VRAM.">
+<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/qwen3-8b-8gb-kv-cache.html">
+<meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
+<meta property="og:image:alt" content="Видеокарта в разборе">
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./catalog.js" integrity="sha384-MMaKmSqarvQMFZEyBOOoc+I9FoDdEC6i2wqdZALMha327mZz7kXkiQcAWBiZKf32"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./app.js" integrity="sha384-L2CWvbw6+2MwIvC5+VJu814yYRVEzdI5ET+3SpuXvPDUGtzNuJ9caNTjxV0k3nRE"></script><link rel="stylesheet" href="./bench.css" integrity="sha384-UrYFEe42vA0jNSuSyTq4lG7APGwxY7QJorJdpHW0eLmAkprwZfVRhTb4/g/m5BZu"><link rel="stylesheet" href="./cache-room.css" integrity="sha384-dFdESqRcNMq0bCG5wEC+S8Yhl8+bnbo3uRPplqjrvMdxraDwZhuGQ3ZKlxbOOY8j"><script defer src="./cache-room.js" integrity="sha384-vFMx1gL9tS6NvDoztKoudmvGJ93i0s0sm5BdtJ4Rh5UlOhs+SJruv/OT2rWuKZ46"></script></head>
+<body data-page="method"><a href="#main" class="skip">К содержимому</a><header><div class="wrap top"><a href="./index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<nav id="nav" aria-label="Разделы"><a href="./models.html" >Подбор моделей</a><a href="./vram.html" >Калькулятор VRAM</a><a href="./speed.html" >Скорость</a><a href="./guides.html" >Инструкции</a></nav>
+<div class="headTools"><a id="switchLanguage" lang="en" hreflang="en" class="locale" href="./en-qwen3-8b-8gb-kv-cache.html" aria-label="English" title="English">EN</a><button id="saved" class="quiet" title="Избранное" aria-label="Избранное"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Избранное</span><b id="savedCount" hidden></b></button>
+</div><button id="menu" class="square" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="main" class="wrap"><noscript>Для интерактивных расчётов включите JavaScript в браузере.</noscript><article class="article"><div class="intro"><h1>Поместится ли Qwen3 8B с контекстом 16K в 8 ГБ?</h1><p>С файлом Q4_K_M и кэшем F16 потребуется около <strong>8,43 ГиБ</strong>. Если оставить все 16 384 токена и сменить только кэш на Q8_0, оценка снизится до <strong>7,38 ГиБ</strong>. В обоих случаях мы отвели 1 ГиБ под другие приложения и 0,5 ГиБ под буфер движка.</p></div>
+<p class="note">Расчёт для одной сессии на RTX 4060. Фактический расход зависит от движка и других программ.</p>
+<h2>Сравните два варианта кэша</h2>
+<div class="room"><div class="room-options">
+<label>GGUF<select id="roomQuant"><option value="Q4_K_M" selected>Q4_K_M</option><option value="Q5_K_M">Q5_K_M</option><option value="Q8_0">Q8_0</option></select></label>
+<label>Контекст<select id="roomLength"><option value="2048">2048</option><option value="4096">4096</option><option value="8192">8192</option><option value="16384" selected>16384</option><option value="32768">32768</option></select></label>
+<label>Запас, ГиБ<select id="roomReserve"><option value="0.5">0,5</option><option value="1" selected>1</option><option value="1.5">1,5</option><option value="2">2</option><option value="3">3</option></select></label></div>
+<div class="room-cards"><div id="room0"><b>KV · F16</b><strong>—</strong><progress max="8" value="0" aria-label="VRAM F16"></progress><span></span><a href="./vram.html">Открыть расчёт · F16</a></div><div id="room1"><b>KV · Q8_0</b><strong>—</strong><progress max="8" value="0" aria-label="VRAM Q8_0"></progress><span></span><a href="./vram.html">Открыть расчёт · Q8_0</a></div></div><p role="status" id="roomAnswer"></p></div>
+<h2>Сколько памяти нужно для Q4_K_M</h2>
+<p>В таблице зафиксированы файл 4,68 ГиБ, резерв 1 ГиБ и буфер 0,5 ГиБ. В двух правых столбцах показан общий расход в ГиБ.</p>
+<div class="benchWrap" role="region" aria-label="Qwen3 8B VRAM" tabindex="0"><table class="bench"><thead><tr><th scope="col">Токены</th><th scope="col">KV F16</th><th scope="col">KV Q8_0</th></tr></thead><tbody><tr><th scope="row">2 048</th><td>6,46</td><td>6,33</td></tr><tr><th scope="row">4 096</th><td>6,74</td><td>6,48</td></tr><tr><th scope="row">8 192</th><td>7,31</td><td>6,78</td></tr><tr><th scope="row">16 384</th><td>8,43</td><td>7,38</td></tr><tr><th scope="row">32 768</th><td>10,68</td><td>8,57</td></tr></tbody></table></div>
+<h2>Почему один и тот же файл даёт разные результаты?</h2>
+<p>Размер файла определяют веса. Для работы модели нужна ещё и память под контекст. У <a href="https://huggingface.co/Qwen/Qwen3-8B/blob/main/config.json">Qwen3 8B</a> 36 слоёв, 8 KV-голов и 128 значений на голову. В F16 на каждый токен приходится 144 КиБ ключей и значений. Поэтому каждые дополнительные 4 096 токенов занимают ещё 576 МиБ.</p>
+<p>Если вы выбрали <a href="https://huggingface.co/unsloth/Qwen3-8B-GGUF/tree/main">файл Q8_0</a>, одни веса займут примерно 8,11 ГиБ. Сжатие кэша не поможет разместить весь файл на карте. Попробуйте Q4_K_M или частичное размещение в ОЗУ.</p>
+<h2>Что проверить в Ollama</h2>
+<p>По <a href="https://docs.ollama.com/faq">документации Ollama</a>, сжатие KV-кэша требует Flash Attention. Параметр OLLAMA_KV_CACHE_TYPE действует на все модели. Перед сменой проверьте поддержку и сравните качество на одном длинном запросе. Если хотите оставить F16, начните с 8 192 токенов.</p>
+<div class="links"><a class="dark" href="./windows.html">Проверить свой GGUF в Windows</a><a href="./ollama-context-8gb.html">Замеры в Ollama</a><a href="./method.html">Методика</a></div></article></main>
+<footer><div class="wrap"><span>AI Hardware Optimizer</span><a href="./method.html">Как считаем</a><a href="./guides.html">Инструкции</a><span>Вычисления в браузере</span><a href="./method.html#privacy">Данные сайта</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBody"><button aria-label="Закрыть" class="square" id="dismiss"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="inside"></div></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>

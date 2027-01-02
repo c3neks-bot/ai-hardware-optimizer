@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare three readings before and after an update. Calculate the change in median tokens per second, spread and generation time."><meta name="theme-color" content="#f8f9f6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
+<title>Did Ollama or LM Studio slow down after an update? Check your speed</title>
+<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-lm-studio-slower.html">
+<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-ollama-lm-studio-slower.html">
+<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-lm-studio-slower.html">
+<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-ollama-lm-studio-slower.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Hardware Optimizer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Did Ollama or LM Studio slow down after an update? Check your speed">
+<meta property="og:description" content="Compare three readings before and after an update. Calculate the change in median tokens per second, spread and generation time.">
+<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/en-ollama-lm-studio-slower.html">
+<meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
+<meta property="og:image:alt" content="Exploded view of a graphics card">
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./en-catalog.js" integrity="sha384-vy23xBCJzj7jD9Rc5jrwfdJrJbisxQFcEfRljvIZ5lum3qVf/xFrq5hiKRBmMEI4"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./en-app.js" integrity="sha384-pp84zW9SURCDiZH/1Y8r40stwAUQl2hYTIbtSIm7X46nSbUu+Wx04Si3HdSUcJoD"></script><link rel="stylesheet" href="./bench.css" integrity="sha384-UrYFEe42vA0jNSuSyTq4lG7APGwxY7QJorJdpHW0eLmAkprwZfVRhTb4/g/m5BZu"><script defer src="./en-recheck.js" integrity="sha384-kvTjgdC7Gq6r412hiGkuc1tlObazQpTfsKPqAesLVhb4oBFjYUfbe4Cq3pTqgtDR"></script></head>
+<body data-page="method"><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="./en-index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<nav id="nav" aria-label="Navigation"><a href="./en-models.html" >Model finder</a><a href="./en-vram.html" >VRAM calculator</a><a href="./en-speed.html" >Speed</a><a href="./en-guides.html" >Guides</a></nav>
+<div class="headTools"><a id="switchLanguage" lang="ru" hreflang="ru" class="locale" href="./ollama-lm-studio-slower.html" aria-label="Русский" title="Русский">RU</a><button id="saved" class="quiet" title="Saved" aria-label="Saved"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Saved</span><b id="savedCount" hidden></b></button>
+</div><button id="menu" class="square" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="main" class="wrap"><noscript>Enable JavaScript to use the calculators.</noscript><article class="article"><div class="intro"><h1>Did an update slow down Ollama or LM Studio?</h1>
+<p>Qwen3 14B on an RTX 4060 went from 12.25 to 12.48 tok/s in Ollama. We never updated the engine between those tests. Find out whether a change holds up on your PC.</p></div>
+<p class="note">December 29, 2026 · Windows · Text generation after warm-up</p>
+<section class="panel" aria-label="Compare two sets">
+<strong>Compare three runs per setting</strong>
+<div class="links"><button type="button" class="dark" data-triplets="12.4/12.21/12.25/12.49/12.48/12.41">Ollama</button><button type="button" class="plain" data-triplets="11.82/11.9/11.92/11.84/11.92/11.86">LM Studio</button><button type="button" class="plain" data-triplets="">Clear</button></div>
+<p class="note" id="rateSource">Two sets without an update · Ollama</p>
+<div class="twin"><label class="field"><span>Before · Run 1, tok/s</span><input inputmode="decimal" autocomplete="off" maxlength="12" data-series="0" value="12.4"></label><label class="field"><span>After · Run 1, tok/s</span><input inputmode="decimal" autocomplete="off" maxlength="12" data-series="3" value="12.49"></label></div>
+<div class="twin"><label class="field"><span>Before · Run 2, tok/s</span><input inputmode="decimal" autocomplete="off" maxlength="12" data-series="1" value="12.21"></label><label class="field"><span>After · Run 2, tok/s</span><input inputmode="decimal" autocomplete="off" maxlength="12" data-series="4" value="12.48"></label></div>
+<div class="twin"><label class="field"><span>Before · Run 3, tok/s</span><input inputmode="decimal" autocomplete="off" maxlength="12" data-series="2" value="12.25"></label><label class="field"><span>After · Run 3, tok/s</span><input inputmode="decimal" autocomplete="off" maxlength="12" data-series="5" value="12.41"></label></div>
+<div aria-live="polite" role="status"><p><strong id="rateDiff"></strong></p><p id="rateNote"></p></div>
+<p class="note">Calculations run in your browser. The estimate assumes a constant rate and excludes loading and prompt processing.</p></section>
+<h2>Which numbers to use</h2>
+<p>In the free beta, run tuning and save the TXT report. Find the last row for the default setting. Copy the three speeds to the right of the middle dot. The value on the left is already the median. Repeat after updating and enter the second set here.</p>
+<p>In the verbose Ollama report, use <code>eval rate</code>. The line <code>prompt eval rate</code> measures input processing. In LM Studio, record generation speed in tokens per second from the reply statistics. Use the same prompt every time.</p>
+<div class="links"><a class="dark" href="./en-windows.html">Download the free beta</a><a href="./en-speed.html">Compare two individual readings</a></div>
+<h2>How to tell a slowdown from ordinary variation</h2>
+<p>Use the same model file, quantization, context and GPU layer count. Record the engine version and free VRAM. Discard the first reply as a warm-up. Keep the remaining replies close in length.</p>
+<p>The calculator uses the middle reading of each sorted set. The ranges overlap if the maximum of the slower set reaches the minimum of the faster one. A warning appears when the fastest run in either set exceeds the slowest by more than 12%. Both checks are prompts to retest. Neither establishes statistical significance.</p>
+<p>If only the first word takes longer and generation continues at the previous speed, check loading time and prompt length. If memory is tight, check <a href="./en-ollama.html">the CPU and GPU split</a> and <a href="./en-ollama-context-8gb.html">the context length</a>.</p>
+<div class="links"><a href="./en-qwen3-4b-repeat.html">Qwen3 4B retest · 60 measurements</a></div>
+<h2>Where the examples come from</h2>
+<p>Each pair of sets comes from the first and last default runs during our 0.4 tests. We tried different GPU settings between them. The measurements do not show the effect of an update.</p>
+<div class="links"><a href="./en-ollama-lm-studio-speed.html">All 30 measurements on the RTX 4060</a><a href="https://gitverse.ru/Akateshi/ai-hardware-optimizer/issues/1">Would you use benchmark history? Vote</a></div>
+</article></main>
+<footer><div class="wrap"><span>AI Hardware Optimizer</span><a href="./en-method.html">Method</a><a href="./en-guides.html">Guides</a><span>Calculations run in your browser</span><a href="./en-method.html#privacy">Site data</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBody"><button aria-label="Close" class="square" id="dismiss"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="inside"></div></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>

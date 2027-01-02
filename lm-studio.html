@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Сравните два размера контекста для одного установленного файла GGUF."><meta name="theme-color" content="#f8f9f6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
+<title>Как оценить память в LM Studio до загрузки модели — AI Hardware Optimizer</title>
+<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/lm-studio.html">
+<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-lm-studio.html">
+<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/lm-studio.html">
+<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/lm-studio.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Hardware Optimizer">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Как оценить память в LM Studio до загрузки модели — AI Hardware Optimizer">
+<meta property="og:description" content="Сравните два размера контекста для одного установленного файла GGUF.">
+<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/lm-studio.html">
+<meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
+<meta property="og:image:alt" content="Видеокарта в разборе">
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./catalog.js" integrity="sha384-MMaKmSqarvQMFZEyBOOoc+I9FoDdEC6i2wqdZALMha327mZz7kXkiQcAWBiZKf32"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./app.js" integrity="sha384-L2CWvbw6+2MwIvC5+VJu814yYRVEzdI5ET+3SpuXvPDUGtzNuJ9caNTjxV0k3nRE"></script></head>
+<body data-page="lm-studio"><a href="#main" class="skip">К содержимому</a><header><div class="wrap top"><a href="./index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<nav id="nav" aria-label="Разделы"><a href="./models.html" >Подбор моделей</a><a href="./vram.html" >Калькулятор VRAM</a><a href="./speed.html" >Скорость</a><a href="./guides.html" aria-current="page">Инструкции</a></nav>
+<div class="headTools"><a id="switchLanguage" lang="en" hreflang="en" class="locale" href="./en-lm-studio.html" aria-label="English" title="English">EN</a><button id="saved" class="quiet" title="Избранное" aria-label="Избранное"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Избранное</span><b id="savedCount" hidden></b></button>
+</div><button id="menu" class="square" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="main" class="wrap"><noscript>Для интерактивных расчётов включите JavaScript в браузере.</noscript><article class="article"><a href="./guides.html">Все инструкции</a><div class="intro"><h1>Как оценить память в LM Studio до загрузки модели</h1><p>Сравните два размера контекста для одного установленного файла GGUF.</p></div>
+<h2>Выберите файл</h2><p>В терминале с доступной утилитой lms посмотрите список скачанных моделей. Скопируйте точное имя нужной модели и подставьте его вместо MODEL.</p><pre>lms ls</pre>
+<h2>Сравните две оценки</h2><p>Флаг --estimate-only запрашивает предварительную оценку. Модель при этом не запускается.</p>
+<pre>lms load --estimate-only MODEL --context-length 4096</pre><pre>lms load --estimate-only MODEL --context-length 8192</pre>
+<p>Если второй вариант оставляет слишком мало места, выберите меньшее окно. Для длинного документа можно взять меньшую модель или более компактные веса и пересчитать с прежним контекстом.</p>
+<h2>Почему цифры отличаются</h2><p>LM Studio учитывает выбранный движок и способ выгрузки на GPU. Для запуска на этой машине ориентируйтесь на его оценку и фактическую доступную память. При сравнении в калькуляторе проверьте квантование файла и точность KV-кэша.</p>
+<p>Источник · <a href="https://lmstudio.ai/docs/cli/local-models/load">Документация lms load</a>.</p><div class="links"><a href="./ollama-lm-studio-speed.html">Ускорение Ollama и LM Studio · сколько секунд даст настройка GPU?</a></div><div class="links"><a class="dark" href="./vram.html">Рассчитать VRAM</a><a class="quiet" href="./speed.html">Сравнить скорость</a></div><div class="links"><a href="./speed.html#time-saved">Сколько времени сэкономит рост скорости на 20%</a></div></article><div class="links"><a href="./rtx-4060-ollama-lm-studio.html">Тест RTX 4060 в Ollama и LM Studio · Qwen3 4B, 30 замеров скорости</a></div></main>
+<footer><div class="wrap"><span>AI Hardware Optimizer</span><a href="./method.html">Как считаем</a><a href="./guides.html">Инструкции</a><span>Вычисления в браузере</span><a href="./method.html#privacy">Данные сайта</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBody"><button aria-label="Закрыть" class="square" id="dismiss"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="inside"></div></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>

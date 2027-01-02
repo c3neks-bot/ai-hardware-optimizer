@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find local LLMs that fit your GPU, calculate VRAM for GGUF weights and context, and compare generation speeds in your browser."><meta name="theme-color" content="#f8f9f6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
+<title>Which LLMs can my GPU run? Model finder and VRAM calculator — AI Hardware Optimizer</title>
+<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/index.html">
+<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-index.html">
+<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/index.html">
+<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Hardware Optimizer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Which LLMs can my GPU run? Model finder and VRAM calculator — AI Hardware Optimizer">
+<meta property="og:description" content="Find local LLMs that fit your GPU, calculate VRAM for GGUF weights and context, and compare generation speeds in your browser.">
+<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/en-index.html">
+<meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
+<meta property="og:image:alt" content="Exploded view of a graphics card">
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><link rel="stylesheet" href="./show.css" integrity="sha384-tJOQaH4u4+VBDVsyFbHJbu9j++1lNFNYRyVy8ZP08aazm+sanp0AL+wlB8OQ+48G"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./en-catalog.js" integrity="sha384-vy23xBCJzj7jD9Rc5jrwfdJrJbisxQFcEfRljvIZ5lum3qVf/xFrq5hiKRBmMEI4"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./en-app.js" integrity="sha384-pp84zW9SURCDiZH/1Y8r40stwAUQl2hYTIbtSIm7X46nSbUu+Wx04Si3HdSUcJoD"></script><script defer src="./en-show.js" integrity="sha384-/LtO3Sf4C81Mksu9C/vE+bdpEppau1/qBE0ybTQ+KRVl7F6qLi6lJrIGfwEDabdv"></script><link rel="stylesheet" href="./fit.css" integrity="sha384-4N5j8QQj81tAYX+rpM53eJTE32w9rIYBPcm90JA69XDraAAW3uxif2/4CS1bNlc3"></head>
+<body data-page="index"><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="./en-index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<nav id="nav" aria-label="Navigation"><a href="./en-models.html" >Model finder</a><a href="./en-vram.html" >VRAM calculator</a><a href="./en-speed.html" >Speed</a><a href="./en-guides.html" >Guides</a></nav>
+<div class="headTools"><a id="switchLanguage" lang="ru" hreflang="ru" class="locale" href="./index.html" aria-label="Русский" title="Русский">RU</a><button id="saved" class="quiet" title="Saved" aria-label="Saved"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Saved</span><b id="savedCount" hidden></b></button>
+</div><button id="menu" class="square" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="main" class="wrap"><noscript>Enable JavaScript to use the calculators.</noscript><section class="cover">
+<div class="typeblock">
+<div class="micro over"><i></i>Local language models</div>
+<h1>What can<br>your PC run<span>?</span></h1>
+<p>Find language models that fit your GPU and see how much memory is left for context.</p>
+<a class="inkBtn" href="./en-models.html" id="toCatalog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg>Find a model</a>
+<div class="links"><a href="./en-windows.html">Download for Windows · 0.5.7 beta</a></div>
+</div>
+<div class="art" id="art">
+<div class="blueprint"></div><div class="sun"></div><div class="ticks" aria-hidden="true"></div>
+<span class="micro corner">GPU</span><span class="micro corner code" id="artLabel">08 GiB</span>
+<div class="float">
+<img src="./gpu.webp" fetchpriority="high" width="1419" height="1108" alt="Exploded graphics card showing the fans, heatsink, circuit board and GPU.">
+<button aria-label="About cooling" class="spot air" data-part="0" aria-expanded="false"></button>
+<button aria-label="About video memory" class="spot bank" data-part="1" aria-expanded="false"></button>
+<button aria-label="About the GPU" class="spot core" data-part="2" aria-expanded="false"></button>
+</div>
+<div id="callout" hidden><b id="partTitle"></b><p id="partText"></p><button aria-label="Close tip" id="closePart">×</button></div>
+</div></section>
+<section class="ruler" aria-label="Quick model finder">
+<div class="dial"><div class="micro">VRAM</div><strong id="sizeVal">8 GiB</strong></div>
+<div id="stops" role="group" aria-label="Video memory in GiB"></div>
+<a id="goFit" class="numFit" href="./en-models.html"><span class="micro" id="whyCount">Fits</span><strong id="howMany"></strong></a>
+</section>
+<p><a href="./en-rtx-3060-vs-5060-llm.html">RTX 3060 12 GB vs RTX 5060 8 GB for local LLMs</a></p><div class="fitNav"><a href="./en-gpu-price-history.html">GPU price history ↗</a><a class="budgetLink" href="./en-gpu-budget.html">Find a GPU by budget ↗</a><strong>Desktop GPU guides</strong><a lang="en" href="./en-rtx-3060.html">RTX 3060</a><a lang="en" href="./en-rtx-4060-8gb.html">RTX 4060</a><a lang="en" href="./en-rtx-5060.html">RTX 5060</a><a lang="en" href="./en-rtx-5060-ti.html">RTX 5060 Ti</a><a lang="en" href="./en-rtx-5070.html">RTX 5070</a><a lang="en" href="./en-rtx-4090.html">RTX 4090</a><a lang="en" href="./en-rtx-5090.html">RTX 5090</a></div><section class="xray" id="memory">
+<div class="demoCopy">
+<div class="micro over"><i></i>Qwen3 8B &nbsp; / &nbsp; Q4_K_M</div>
+<h2>Where does<br>VRAM go<span>?</span></h2>
+<p>A longer conversation needs a larger cache. Change the context length to see how much memory you have left.</p>
+<label for="lengthBar">Context <b id="ctxValue">4,096 tokens</b></label>
+<input id="lengthBar" type="range" min="0" max="5" step="1" value="2" aria-label="Context length">
+<div class="edges micro"><span>1,024</span><span>32,768</span></div>
+</div>
+<div class="sheet">
+<div class="spread"><span class="micro">VRAM use</span><span class="micro" id="verdict"></span></div>
+<div class="amount"><strong id="howMuch"></strong><span id="from"></span></div>
+<div id="matrix" aria-hidden="true"></div>
+<dl id="key"></dl>
+<a id="changeExample" href="./en-vram.html">Calculate for another model</a>
+</div></section>
+<section class="suggest">
+<div class="spread"><h2>What fits<span>?</span></h2><a href="./en-models.html" id="allModels">All models</a></div>
+<p class="pickNote" id="pickContext"></p>
+<div id="choices"></div>
+</section>
+<section class="compare">
+<h2>How much<br>faster<span>?</span></h2>
+<div><p>Compare two readings to see how much time a new setting saves on a 500-token reply.</p>
+<a href="./en-speed.html" class="inkBtn"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M2 14h5l4-11 4 17 3-9h4"/></svg>Compare speeds</a></div>
+</section>
+<div class="links"><a href="./en-qwen3-8b-8gb-kv-cache.html">Qwen3 8B on 8 GB · compare F16 and Q8_0 for 16K tokens</a></div><div class="links"><a href="./en-qwen3-4b-vs-14b.html">Qwen3 4B vs 14B on the RTX 4060 · 120 measurements and a time calculator</a></div><div class="links"><a href="./en-ollama-lm-studio-speed.html">Ollama and LM Studio · How many seconds can GPU tuning save?</a></div><div class="links"><a href="./en-rtx-4060-8gb.html">Models for an RTX 4060 with 8 GB</a><a href="./en-vram-8-12-16-24.html">Compare 8, 12, 16 and 24 GB</a></div><div class="links"><a href="./en-rtx-4060-ollama-lm-studio.html">RTX 4060 in Ollama and LM Studio · 30 speed measurements with Qwen3 4B</a></div><div class="links"><a href="./en-qwen3-14b-rtx-4060.html">Qwen3 14B on an 8 GB RTX 4060 · 60 measurements and GPU settings</a></div><div class="links"><a href="./en-ollama-context-8gb.html">Ollama context on 8 GB · 2,048, 4,096 or 8,192 tokens?</a></div><div class="links"><a href="./en-ollama-slow-windows.html">Ollama showing 100% CPU on Windows?</a></div></main>
+<footer><div class="wrap"><span>AI Hardware Optimizer</span><a href="./en-method.html">Method</a><a href="./en-guides.html">Guides</a><span>Calculations run in your browser</span><a href="./en-method.html#privacy">Site data</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBody"><button aria-label="Close" class="square" id="dismiss"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="inside"></div></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>

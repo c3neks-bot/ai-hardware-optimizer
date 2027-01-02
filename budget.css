@@ -1,0 +1,50 @@
+#chooser{font-variant-numeric:tabular-nums;margin-bottom:48px}
+#chooser .intro{margin:38px 0 26px}
+.bGrid{display:grid;grid-template-columns:1.13fr 1fr;gap:16px;align-items:stretch}
+.bInputs,.bOutput,.bPrices{border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.3vw,30px)}
+.bInputs,.bPrices{background:#fff}
+.bInputs,.bFields,#prices,.bAdd{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+.bFields{margin-top:16px}
+#chooser label{display:block;color:#515658;font-size:.89rem;font-weight:500}
+#chooser input:not([type=checkbox]),#chooser select{border:1px solid #cfd3cf;border-radius:9px;background-color:var(--paper);padding:0 12px;font-size:1rem;color:var(--ink);height:44px;display:block;width:100%;margin-top:5px}
+#chooser input[aria-invalid=true]{border-color:#bc380e}
+.bWide,.bInputs details{grid-column:1/-1}
+.bInputs details{border-top:1px solid var(--line);padding-top:14px}
+#chooser summary{font-weight:590;cursor:pointer}
+#chooser button{background:#222723;color:white;border-radius:9px;padding:10px 15px;min-height:44px}
+#chooser button:hover{background:#404940}
+.bOutput{color:#fff;background:#1d2421;display:flex;flex-direction:column;justify-content:center}
+.bOutput .fitTag{color:#c3cec6}
+#need{font-size:clamp(36px,3.6vw,58px);letter-spacing:-.06em;line-height:1.15;margin:7px 0;font-weight:570}
+#pieces,.bOutput small{font-size:.91rem;color:#d1d8d4}
+#recommend{border-top:1px solid #54615a;margin-top:21px;padding-top:18px}
+#recommend h2{font-size:clamp(23px,2.15vw,34px);margin:6px 0 10px;overflow-wrap:anywhere}
+#recommend a,#recommend button{margin-top:16px;display:inline-block;color:#fff;text-decoration-color:var(--orange)}
+#chooser #recommend button{background:#e5f4e7;color:#1f3c28}
+.bPrices{margin:22px 0}
+.bPrices p,.bPrices small,.bExplain{display:block;color:#535959;font-size:.95rem;margin:9px 0}
+#chooser .bAdd{grid-template-columns:1.6fr 1fr auto;align-items:end;margin-top:13px}
+#savedPrice{color:var(--green)}
+.bPrices details{margin:14px 0 0}
+#prices{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));margin:16px 0}
+#chooser .bOnly{color:var(--ink);margin-top:13px;width:fit-content;cursor:pointer}
+.bOnly input{accent-color:#1d2421;width:17px;height:17px;vertical-align:middle}
+#chooser .bError,.short{color:#aa3614}
+.enough{color:var(--green)}
+#matches{padding:0;list-style:none}
+#matches li{border-top:1px solid var(--line);display:grid;grid-template-columns:1.3fr 1fr 1.3fr auto;align-items:center;gap:10px;padding:15px 0}
+#matches small{display:block;color:#575e5a;font-size:.86rem}
+#matches a{font-size:.94rem}
+#chooser h2{margin-top:20px}
+#chooser .bExplain{max-width:81ch;line-height:1.6}
+@media(max-width:930px){.bGrid{grid-template-columns:1fr}#matches li{grid-template-columns:1fr 1fr}#matches li>*:nth-child(even){text-align:right}}
+@media(max-width:650px){.bInputs,.bFields,#chooser .bAdd{grid-template-columns:1fr;gap:12px}#chooser .intro{margin:26px 0 19px}#matches li{align-items:start;font-size:.93rem}#matches a{font-size:.87rem}#prices{grid-template-columns:1fr 1fr;gap:9px}#chooser select{padding-right:28px!important;background-position:right 6px center}#chooser .bPrices{margin-top:14px}}
+@media(max-width:370px){#prices{grid-template-columns:1fr}}
+
+#marketNote{display:block;color:#ccddd2;margin-top:12px;font-size:.92rem}
+#marketNote.late{color:#ffcb90}
+#chooser .fresh{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+#chooser .fresh label{font-size:1.04rem;font-weight:600}
+#chooser .fresh p{max-width:84ch;line-height:1.48}
+#chooser #refreshStatus{color:#146342;display:block;margin:7px 0}
+#chooser #tryAgain{font-size:.92rem;padding:8px 14px;min-height:40px}

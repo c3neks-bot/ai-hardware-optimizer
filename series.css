@@ -1,0 +1,14 @@
+.seriesBlock{scroll-margin-top:98px;margin:28px 0}
+.seriesBlock .seriesLine{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0}
+.seriesBlock .seriesLine .note{margin:0 auto 0 0}
+.seriesBlock label{font-size:15px;font-weight:600;display:grid;gap:8px;min-width:0}
+.seriesBlock textarea{background:#f8f9f6;color:inherit;border:1px solid #c6c9c1;border-radius:10px;padding:14px;resize:vertical;width:100%;min-height:84px;font:500 17px/1.4 Onest, sans-serif;font-variant-numeric:tabular-nums}
+.seriesBlock textarea[aria-invalid=true]{border-color:#ac3410}
+.seriesBlock .seriesGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.seriesBlock .seriesGrid span{font-size:14px;font-weight:500;line-height:1.5;overflow-wrap:anywhere}
+.seriesBlock .readout{margin-top:18px;background:#f0f2ec;border-radius:12px;padding:20px;overflow-wrap:anywhere}
+.seriesBlock .readout strong{font-size:clamp(24px,3vw,36px);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.seriesBlock .readout p{line-height:1.5;margin:8px 0 0}
+.seriesBlock .seriesLen{display:flex;align-items:center;flex-wrap:wrap;margin-top:18px}
+.seriesBlock .seriesLen input{max-width:150px}
+@media(max-width:680px){.seriesBlock .seriesGrid{grid-template-columns:minmax(0,1fr)}.seriesBlock .readout{padding:14px}}

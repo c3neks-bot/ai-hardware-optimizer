@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Сравните по три замера до и после обновления. Калькулятор покажет изменение медианы в токенах в секунду, разброс и разницу во времени генерации."><meta name="theme-color" content="#f8f9f6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
+<title>Ollama или LM Studio стали медленнее после обновления — как проверить скорость</title>
+<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-lm-studio-slower.html">
+<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-ollama-lm-studio-slower.html">
+<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-lm-studio-slower.html">
+<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-lm-studio-slower.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Hardware Optimizer">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Ollama или LM Studio стали медленнее после обновления — как проверить скорость">
+<meta property="og:description" content="Сравните по три замера до и после обновления. Калькулятор покажет изменение медианы в токенах в секунду, разброс и разницу во времени генерации.">
+<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-lm-studio-slower.html">
+<meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
+<meta property="og:image:alt" content="Видеокарта в разборе">
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./catalog.js" integrity="sha384-MMaKmSqarvQMFZEyBOOoc+I9FoDdEC6i2wqdZALMha327mZz7kXkiQcAWBiZKf32"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./app.js" integrity="sha384-L2CWvbw6+2MwIvC5+VJu814yYRVEzdI5ET+3SpuXvPDUGtzNuJ9caNTjxV0k3nRE"></script><link rel="stylesheet" href="./bench.css" integrity="sha384-UrYFEe42vA0jNSuSyTq4lG7APGwxY7QJorJdpHW0eLmAkprwZfVRhTb4/g/m5BZu"><script defer src="./recheck.js" integrity="sha384-BGZYujOBP92TxPDDD5agqqT6fab/NmwX+hsf+PNtlhJRJAqvsOKCMLBWv3pKPTSI"></script></head>
+<body data-page="method"><a href="#main" class="skip">К содержимому</a><header><div class="wrap top"><a href="./index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<nav id="nav" aria-label="Разделы"><a href="./models.html" >Подбор моделей</a><a href="./vram.html" >Калькулятор VRAM</a><a href="./speed.html" >Скорость</a><a href="./guides.html" >Инструкции</a></nav>
+<div class="headTools"><a id="switchLanguage" lang="en" hreflang="en" class="locale" href="./en-ollama-lm-studio-slower.html" aria-label="English" title="English">EN</a><button id="saved" class="quiet" title="Избранное" aria-label="Избранное"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Избранное</span><b id="savedCount" hidden></b></button>
+</div><button id="menu" class="square" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="main" class="wrap"><noscript>Для интерактивных расчётов включите JavaScript в браузере.</noscript><article class="article"><div class="intro"><h1>После обновления Ollama или LM Studio упала скорость?</h1>
+<p>В нашем тесте Qwen3 14B на RTX 4060 скорость в Ollama изменилась с 12,25 до 12,48 ток/с. Между замерами мы даже не обновляли движок. Вот как проверить, повторяется ли разница на вашем ПК.</p></div>
+<p class="note">29 декабря 2026 · Windows · Генерация текста после прогрева</p>
+<section class="panel" aria-label="Сравнение двух серий">
+<strong>Сравните по три запуска</strong>
+<div class="links"><button type="button" class="dark" data-triplets="12,4/12,21/12,25/12,49/12,48/12,41">Ollama</button><button type="button" class="plain" data-triplets="11,82/11,9/11,92/11,84/11,92/11,86">LM Studio</button><button type="button" class="plain" data-triplets="">Очистить</button></div>
+<p class="note" id="rateSource">Пример из двух серий без обновления · Ollama</p>
+<div class="twin"><label class="field"><span>До · замер 1, ток/с</span><input inputmode="decimal" autocomplete="off" maxlength="12" data-series="0" value="12,4"></label><label class="field"><span>После · замер 1, ток/с</span><input inputmode="decimal" autocomplete="off" maxlength="12" data-series="3" value="12,49"></label></div>
+<div class="twin"><label class="field"><span>До · замер 2, ток/с</span><input inputmode="decimal" autocomplete="off" maxlength="12" data-series="1" value="12,21"></label><label class="field"><span>После · замер 2, ток/с</span><input inputmode="decimal" autocomplete="off" maxlength="12" data-series="4" value="12,48"></label></div>
+<div class="twin"><label class="field"><span>До · замер 3, ток/с</span><input inputmode="decimal" autocomplete="off" maxlength="12" data-series="2" value="12,25"></label><label class="field"><span>После · замер 3, ток/с</span><input inputmode="decimal" autocomplete="off" maxlength="12" data-series="5" value="12,41"></label></div>
+<div aria-live="polite" role="status"><p><strong id="rateDiff"></strong></p><p id="rateNote"></p></div>
+<p class="note">Расчёты идут в браузере. Время рассчитано при постоянной скорости без загрузки модели и обработки запроса.</p></section>
+<h2>Какие числа брать из отчёта</h2>
+<p>В бесплатной бете запустите «Автонастройку» и сохраните TXT. В последней строке «Исходный» возьмите три скорости справа от точки посередине. Слева уже стоит медиана. Повторите после обновления и внесите вторую тройку в калькулятор.</p>
+<p>В отчёте Ollama с подробной статистикой берите <code>eval rate</code>. Строка <code>prompt eval rate</code> относится к обработке входного текста. В LM Studio запишите скорость генерации в токенах в секунду из статистики ответа. Для каждого запуска нужен один и тот же запрос.</p>
+<div class="links"><a class="dark" href="./windows.html">Скачать бесплатную бету</a><a href="./speed.html">Сравнить два отдельных замера</a></div>
+<h2>Как отличить замедление от разброса</h2>
+<p>Сравните один файл модели с тем же квантованием, размером контекста и числом слоёв на GPU. Зафиксируйте версию движка и свободную видеопамять. Дождитесь прогрева и не учитывайте первый ответ. Длина остальных ответов должна быть близкой.</p>
+<p>Калькулятор берёт среднее по порядку число каждой тройки. Пересечение диапазонов означает, что максимальное значение более медленной серии достигает минимума более быстрой. Предупреждение о разбросе появляется, когда максимум внутри одной тройки больше минимума более чем на 12%. Это подсказки для повторной проверки, статистическую значимость они не устанавливают.</p>
+<p>Если медленнее появляется только первое слово, а токены дальше идут с прежней скоростью, отдельно проверьте загрузку модели и размер входного текста. При нехватке памяти проверьте <a href="./ollama.html">распределение между CPU и GPU</a> и <a href="./ollama-context-8gb.html">длину контекста</a>.</p>
+<div class="links"><a href="./qwen3-4b-repeat.html">Разбор повторного теста на Qwen3 4B · 60 замеров</a></div>
+<h2>Откуда взяты примеры</h2>
+<p>Обе тройки каждого движка взяты из первого и последнего запуска исходного режима при тестировании версии 0.4. Между ними мы проверяли варианты загрузки на GPU. Тест не измерял эффект обновления.</p>
+<div class="links"><a href="./ollama-lm-studio-speed.html">Все 30 замеров на RTX 4060</a><a href="https://gitverse.ru/Akateshi/ai-hardware-optimizer/issues/1">Нужна ли история замеров? Голосование</a></div>
+</article></main>
+<footer><div class="wrap"><span>AI Hardware Optimizer</span><a href="./method.html">Как считаем</a><a href="./guides.html">Инструкции</a><span>Вычисления в браузере</span><a href="./method.html#privacy">Данные сайта</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBody"><button aria-label="Закрыть" class="square" id="dismiss"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="inside"></div></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>

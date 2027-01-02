@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Qwen3 14B на видеокарте с 8 ГБ. Сравнили 30 замеров с разным числом слоёв на GPU и собрали калькулятор экономии времени по токенам в секунду."><meta name="theme-color" content="#f8f9f6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
+<title>Как ускорить Ollama и LM Studio на RTX 4060 и проверить результат</title>
+<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-lm-studio-speed.html">
+<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-ollama-lm-studio-speed.html">
+<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-lm-studio-speed.html">
+<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-lm-studio-speed.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Hardware Optimizer">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Как ускорить Ollama и LM Studio на RTX 4060 и проверить результат">
+<meta property="og:description" content="Qwen3 14B на видеокарте с 8 ГБ. Сравнили 30 замеров с разным числом слоёв на GPU и собрали калькулятор экономии времени по токенам в секунду.">
+<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-lm-studio-speed.html">
+<meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
+<meta property="og:image:alt" content="Видеокарта в разборе">
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./catalog.js" integrity="sha384-MMaKmSqarvQMFZEyBOOoc+I9FoDdEC6i2wqdZALMha327mZz7kXkiQcAWBiZKf32"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./app.js" integrity="sha384-L2CWvbw6+2MwIvC5+VJu814yYRVEzdI5ET+3SpuXvPDUGtzNuJ9caNTjxV0k3nRE"></script><link rel="stylesheet" href="./bench.css" integrity="sha384-UrYFEe42vA0jNSuSyTq4lG7APGwxY7QJorJdpHW0eLmAkprwZfVRhTb4/g/m5BZu"><script defer src="./saved-time.js" integrity="sha384-u+lGHGK26c3cI8AcWxxwHqwSDxppoQG0A9nexpLB9BOmqQ5elXrWKqRhNYNumwRn"></script></head>
+<body data-page="method"><a href="#main" class="skip">К содержимому</a><header><div class="wrap top"><a href="./index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<nav id="nav" aria-label="Разделы"><a href="./models.html" >Подбор моделей</a><a href="./vram.html" >Калькулятор VRAM</a><a href="./speed.html" >Скорость</a><a href="./guides.html" >Инструкции</a></nav>
+<div class="headTools"><a id="switchLanguage" lang="en" hreflang="en" class="locale" href="./en-ollama-lm-studio-speed.html" aria-label="English" title="English">EN</a><button id="saved" class="quiet" title="Избранное" aria-label="Избранное"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Избранное</span><b id="savedCount" hidden></b></button>
+</div><button id="menu" class="square" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="main" class="wrap"><noscript>Для интерактивных расчётов включите JavaScript в браузере.</noscript><article class="article"><div class="intro"><h1>Как ускорить Ollama и LM Studio на RTX 4060</h1>
+<p>У Qwen3 14B на видеокарте с 8 ГБ два дополнительных слоя на GPU сократили ожидание примерно на 4,71 с на тысячу токенов в Ollama. В LM Studio подбор доли GPU сэкономил около 6,25 с. На коротком ответе в 100 токенов разница в обоих случаях меньше секунды.</p></div>
+<p class="note">29 декабря 2026 года · Windows · RTX 4060 8 ГБ · Ryzen 7 7800X3D · 32 ГБ ОЗУ · Qwen3 14B Q4_K_M</p>
+<div class="benchWrap"><table class="bench"><thead><tr><th scope="col">Движок</th><th scope="col">Было, ток/с</th><th scope="col">Стало, ток/с</th><th scope="col">Прирост</th></tr></thead><tbody><tr><th scope="row">Ollama</th><td>12,48</td><td>13,26</td><td>+6,29%</td></tr><tr><th scope="row">LM Studio</th><td>11,86</td><td>12,81</td><td>+8,02%</td></tr></tbody></table></div>
+<p class="note">Медианы контрольных серий. Проценты рассчитаны до округления. Это результаты одного ПК с коротким запросом. У других моделей, видеокарт и размеров контекста значения будут другими.</p>
+
+<div class="links"><a class="dark" href="./windows.html">Бета для Windows</a><a href="https://gitverse.ru/Akateshi/ai-hardware-optimizer/issues/1">Опрос о повторном тесте за 590 ₽</a></div>
+<h2>Сколько времени вы сэкономите?</h2>
+<p>Возьмите два замера на своей модели или выберите пример из таблицы. Для длинного кода и коротких реплик задайте разную длину ответа.</p>
+<section class="panel" aria-label="Расчёт экономии времени"><strong>Подставить скорость из теста RTX 4060</strong><div class="links"><button type="button" class="dark" data-tps="12,48/13,26">Ollama</button><button type="button" class="plain" data-tps="11,86/12,81">LM Studio</button></div><div class="twin"><label class="field"><span>Было, ток/с</span><input id="oldTps" maxlength="12" inputmode="decimal" autocomplete="off" value="12,48"></label><label class="field"><span>Стало, ток/с</span><input id="newTps" maxlength="12" inputmode="decimal" autocomplete="off" value="13,26"></label></div><div class="twin"><label class="field"><span>Токенов в ответе</span><input id="tokensOut" maxlength="12" inputmode="numeric" autocomplete="off" value="1000"></label><label class="field"><span>Ответов в день</span><input id="requestsDay" maxlength="12" inputmode="numeric" autocomplete="off" value="20"></label></div><p><strong id="savedTime" role="status" aria-live="polite"></strong></p><p class="note">Скорости из таблицы округлены. Расчёт предполагает постоянную скорость генерации. Загрузка модели, обработка запроса и ожидание в очереди в него не входят.</p></section>
+
+<h2>Что изменилось в настройках</h2>
+<p><strong>Ollama.</strong> При контексте 4 096 движок сам выбрал 26 из 41 слоя на GPU. Мы проверили 27 и 28. Выиграл профиль с <code>num_gpu 28</code> и <code>num_batch 256</code>. Число потоков выбирал движок. Вклад размера пакета отдельно не измеряли.</p>
+<p><strong>LM Studio.</strong> Для той же модели и окна сравнили две доли загрузки. В первом варианте скорость прыгала от 10,66 до 12,34 ток/с. Во втором, с <code>--gpu 0.68293</code>, три повтора дали 12,81, 12,85 и 12,80 ток/с. Указывать такую же долю на другой машине без проверки свободной памяти рискованно.</p>
+<div class="benchWrap"><table class="bench"><thead><tr><th scope="col">Серия</th><th scope="col">Ollama, ток/с</th><th scope="col">LM Studio, ток/с</th></tr></thead><tbody>
+<tr><th scope="row">Исходный режим</th><td>12,25</td><td>11,90</td></tr>
+<tr><th scope="row">27 слоёв / 65,85%</th><td>12,84</td><td>12,27</td></tr>
+<tr><th scope="row">28 слоёв / 68,29%</th><td>13,17</td><td>12,79</td></tr>
+<tr><th scope="row">Повтор лучшего</th><td>13,26</td><td>12,81</td></tr>
+<tr><th scope="row">Повтор исходного</th><td>12,48</td><td>11,86</td></tr>
+</tbody></table></div>
+<h2>Как проверить ускорение у себя</h2>
+<p><strong>1. Зафиксируйте условия.</strong> Выберите одну модель, одинаковую длину контекста и один запрос. Сохраните свою работу. Дождитесь, когда другие задачи освободят видеокарту. Проверьте <a href="./ollama.html">загрузку Ollama</a> или <a href="./lm-studio.html">оценку памяти в LM Studio</a>.</p>
+<p><strong>2. Прогрейте модель.</strong> Повторите один запрос трижды и возьмите среднюю по порядку скорость. В наших сериях после прогрева каждый измеренный ответ содержал 128 токенов. Просили продолжить числовой ряд при температуре 0. Всего получили 30 замеров на двух движках.</p>
+<p><strong>3. Сравните два профиля.</strong> Для каждого повторите прогрев и три измерения. Проверьте победителя ещё раз, затем вернитесь к исходной конфигурации. Мы принимали выигрыш от 3% в обоих сравнениях, если он покрывал колебание исходной скорости, а разброс внутри учитываемых серий не превышал 12% от минимума.</p>
+<p>Первые попытки пришлось остановить из-за нехватки свободной памяти и нестабильной нагрузки. В итоговых сериях после ответов оставалось минимум 809 МиБ VRAM в Ollama и 759 МиБ в LM Studio. Пики между запросами мы не измеряли. Если память на исходе, уменьшите число слоёв на GPU или <a href="./ollama-context-8gb.html">размер контекста</a>.</p>
+<div class="links"><a href="./speed.html" class="dark">Сравнить строки из лога</a><a href="./qwen3-14b-rtx-4060.html">Ручной подбор для Qwen3 14B</a></div></article></main>
+<footer><div class="wrap"><span>AI Hardware Optimizer</span><a href="./method.html">Как считаем</a><a href="./guides.html">Инструкции</a><span>Вычисления в браузере</span><a href="./method.html#privacy">Данные сайта</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBody"><button aria-label="Закрыть" class="square" id="dismiss"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="inside"></div></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>

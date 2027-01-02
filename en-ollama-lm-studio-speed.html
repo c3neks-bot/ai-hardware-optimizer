@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Qwen3 14B on an 8 GB GPU. We ran 30 measurements with different GPU layer counts. Use your own tokens per second to estimate how much time you could save."><meta name="theme-color" content="#f8f9f6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
+<title>How to speed up Ollama and LM Studio on an RTX 4060 and verify the gain</title>
+<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-lm-studio-speed.html">
+<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-ollama-lm-studio-speed.html">
+<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/ollama-lm-studio-speed.html">
+<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-ollama-lm-studio-speed.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Hardware Optimizer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How to speed up Ollama and LM Studio on an RTX 4060 and verify the gain">
+<meta property="og:description" content="Qwen3 14B on an 8 GB GPU. We ran 30 measurements with different GPU layer counts. Use your own tokens per second to estimate how much time you could save.">
+<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/en-ollama-lm-studio-speed.html">
+<meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
+<meta property="og:image:alt" content="Exploded view of a graphics card">
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./en-catalog.js" integrity="sha384-vy23xBCJzj7jD9Rc5jrwfdJrJbisxQFcEfRljvIZ5lum3qVf/xFrq5hiKRBmMEI4"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./en-app.js" integrity="sha384-pp84zW9SURCDiZH/1Y8r40stwAUQl2hYTIbtSIm7X46nSbUu+Wx04Si3HdSUcJoD"></script><link rel="stylesheet" href="./bench.css" integrity="sha384-UrYFEe42vA0jNSuSyTq4lG7APGwxY7QJorJdpHW0eLmAkprwZfVRhTb4/g/m5BZu"><script defer src="./en-saved-time.js" integrity="sha384-fAsLgCcND9bEDIBWFvidMNg1c1MDxKZSWWpf6AUhYds+M+6TzfNbwDImCIbZ0c+q"></script></head>
+<body data-page="method"><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="./en-index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<nav id="nav" aria-label="Navigation"><a href="./en-models.html" >Model finder</a><a href="./en-vram.html" >VRAM calculator</a><a href="./en-speed.html" >Speed</a><a href="./en-guides.html" >Guides</a></nav>
+<div class="headTools"><a id="switchLanguage" lang="ru" hreflang="ru" class="locale" href="./ollama-lm-studio-speed.html" aria-label="Русский" title="Русский">RU</a><button id="saved" class="quiet" title="Saved" aria-label="Saved"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Saved</span><b id="savedCount" hidden></b></button>
+</div><button id="menu" class="square" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="main" class="wrap"><noscript>Enable JavaScript to use the calculators.</noscript><article class="article"><div class="intro"><h1>How to speed up Ollama and LM Studio on an RTX 4060</h1>
+<p>Moving two more layers of Qwen3 14B onto our 8 GB GPU saved about 4.71 seconds per thousand tokens in Ollama. Tuning the GPU offload ratio in LM Studio saved about 6.25 seconds. For a short 100-token reply, both gains amount to less than a second.</p></div>
+<p class="note">December 29, 2026 · Windows · RTX 4060 8 GB · Ryzen 7 7800X3D · 32 GB RAM · Qwen3 14B Q4_K_M</p>
+<div class="benchWrap"><table class="bench"><thead><tr><th scope="col">Engine</th><th scope="col">Before, tok/s</th><th scope="col">After, tok/s</th><th scope="col">Gain</th></tr></thead><tbody><tr><th scope="row">Ollama</th><td>12.48</td><td>13.26</td><td>+6.29%</td></tr><tr><th scope="row">LM Studio</th><td>11.86</td><td>12.81</td><td>+8.02%</td></tr></tbody></table></div>
+<p class="note">Medians from the control runs. Percentages use unrounded readings. This was one PC and a short prompt. Other models, GPUs and context lengths will give different results.</p>
+
+<div class="links"><a class="dark" href="./en-windows.html">Windows beta</a><a href="https://gitverse.ru/Akateshi/ai-hardware-optimizer/issues/1">Vote on the ₽590 retest option</a></div>
+<h2>How much time could you save?</h2>
+<p>Enter two readings for your model or pick an example from the table. Try a longer reply for code generation and a shorter one for chat.</p>
+<section class="panel" aria-label="Time savings calculator"><strong>Use speeds from our RTX 4060 test</strong><div class="links"><button type="button" class="dark" data-tps="12.48/13.26">Ollama</button><button type="button" class="plain" data-tps="11.86/12.81">LM Studio</button></div><div class="twin"><label class="field"><span>Before, tok/s</span><input id="oldTps" maxlength="12" inputmode="decimal" autocomplete="off" value="12.48"></label><label class="field"><span>After, tok/s</span><input id="newTps" maxlength="12" inputmode="decimal" autocomplete="off" value="13.26"></label></div><div class="twin"><label class="field"><span>Tokens per reply</span><input id="tokensOut" maxlength="12" inputmode="numeric" autocomplete="off" value="1000"></label><label class="field"><span>Replies per day</span><input id="requestsDay" maxlength="12" inputmode="numeric" autocomplete="off" value="20"></label></div><p><strong id="savedTime" role="status" aria-live="polite"></strong></p><p class="note">The table shows rounded speeds. The calculator assumes a constant generation rate and excludes model loading, prompt processing and time in a queue.</p></section>
+
+<h2>What we changed</h2>
+<p><strong>Ollama.</strong> With a context length of 4,096, the engine put 26 of 41 layers on the GPU. We tested 27 and 28. The winning profile used <code>num_gpu 28</code> and <code>num_batch 256</code>. The engine chose the thread count. We did not isolate the effect of batch size.</p>
+<p><strong>LM Studio.</strong> With the same model and context, we tested two offload ratios. Speeds with the first ranged from 10.66 to 12.34 tok/s. With the second, <code>--gpu 0.68293</code>, the three repeats reached 12.81, 12.85 and 12.80 tok/s. Check your available memory before trying that ratio on another computer.</p>
+<div class="benchWrap"><table class="bench"><thead><tr><th scope="col">Run</th><th scope="col">Ollama, tok/s</th><th scope="col">LM Studio, tok/s</th></tr></thead><tbody>
+<tr><th scope="row">Default</th><td>12.25</td><td>11.90</td></tr>
+<tr><th scope="row">27 layers / 65.85%</th><td>12.84</td><td>12.27</td></tr>
+<tr><th scope="row">28 layers / 68.29%</th><td>13.17</td><td>12.79</td></tr>
+<tr><th scope="row">Best candidate retest</th><td>13.26</td><td>12.81</td></tr>
+<tr><th scope="row">Default retest</th><td>12.48</td><td>11.86</td></tr>
+</tbody></table></div>
+<h2>How to check your own speedup</h2>
+<p><strong>1. Keep conditions consistent.</strong> Use one model, context length and prompt. Save your work. Wait for other tasks to release the GPU. Check <a href="./en-ollama.html">Ollama placement</a> or <a href="./en-lm-studio.html">the memory estimate in LM Studio</a>.</p>
+<p><strong>2. Warm up the model.</strong> Repeat the prompt three times and take the middle speed. After warming up, we measured 128 tokens per reply. We asked for a number sequence at temperature 0 and recorded 30 measurements across the two engines.</p>
+<p><strong>3. Compare two profiles.</strong> Warm up each one and record three readings. Retest the winner and then the original configuration. We required at least 3% in both comparisons, a gain at least as large as the baseline drift and a spread within each relevant set no greater than 12% of the minimum.</p>
+<p>We stopped early attempts due to low free memory and varying load. In the final runs we saw at least 809 MiB of free VRAM after replies in Ollama and 759 MiB in LM Studio. We did not measure peaks between requests. If memory is tight, reduce the number of GPU layers or the <a href="./en-ollama-context-8gb.html">context length</a>.</p>
+<div class="links"><a href="./en-speed.html" class="dark">Compare readings from a log</a><a href="./en-qwen3-14b-rtx-4060.html">Manual tuning for Qwen3 14B</a></div></article></main>
+<footer><div class="wrap"><span>AI Hardware Optimizer</span><a href="./en-method.html">Method</a><a href="./en-guides.html">Guides</a><span>Calculations run in your browser</span><a href="./en-method.html#privacy">Site data</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBody"><button aria-label="Close" class="square" id="dismiss"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="inside"></div></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Оцените время генерации до 1000 ответов в Ollama и LM Studio. Сравните медианы 3–30 замеров и узнайте, сколько времени сэкономит настройка модели."><meta name="theme-color" content="#f8f9f6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
+<title>Калькулятор токенов в секунду для Ollama и LM Studio · сравнение замеров</title>
+<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/speed.html">
+<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-speed.html">
+<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/speed.html">
+<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/speed.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Hardware Optimizer">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Калькулятор токенов в секунду для Ollama и LM Studio · сравнение замеров">
+<meta property="og:description" content="Оцените время генерации до 1000 ответов в Ollama и LM Studio. Сравните медианы 3–30 замеров и узнайте, сколько времени сэкономит настройка модели.">
+<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/speed.html">
+<meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
+<meta property="og:image:alt" content="Видеокарта в разборе">
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./catalog.js" integrity="sha384-MMaKmSqarvQMFZEyBOOoc+I9FoDdEC6i2wqdZALMha327mZz7kXkiQcAWBiZKf32"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./app.js" integrity="sha384-L2CWvbw6+2MwIvC5+VJu814yYRVEzdI5ET+3SpuXvPDUGtzNuJ9caNTjxV0k3nRE"></script><link rel="stylesheet" href="./series.css" integrity="sha384-WnTXTjiGCBRabuoVm4w4jaG7xoCgeGLk0GIqQerSd45/fDIQ0opIC48MgOKOxP+T"><script defer src="./series-056.js" integrity="sha384-rqZJKg//VDM8iM7x8grLYN+uniOv0xDVLzNcueLRkket3OSuk1WpLZlD4i44E7ua"></script></head>
+<body data-page="speed"><a href="#main" class="skip">К содержимому</a><header><div class="wrap top"><a href="./index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<nav id="nav" aria-label="Разделы"><a href="./models.html" >Подбор моделей</a><a href="./vram.html" >Калькулятор VRAM</a><a href="./speed.html" aria-current="page">Скорость</a><a href="./guides.html" >Инструкции</a></nav>
+<div class="headTools"><a id="switchLanguage" lang="en" hreflang="en" class="locale" href="./en-speed.html" aria-label="English" title="English">EN</a><button id="saved" class="quiet" title="Избранное" aria-label="Избранное"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Избранное</span><b id="savedCount" hidden></b></button>
+</div><button id="menu" class="square" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="main" class="wrap"><noscript>Для интерактивных расчётов включите JavaScript в браузере.</noscript><div class="intro"><h1>Скорость генерации в токенах в секунду</h1><p>Сравните два прогона на одной модели. Время загрузки и чтения запроса в расчёт не входит. <a href="#series">Есть несколько замеров? Сравните медианы</a></p></div>
+<section class="duo"><div class="panel"><h2>Два замера</h2><label class="field"><span>Что известно</span><select id="mode"><option value="rate">Скорость в токенах/с</option><option value="time">Число токенов и время</option></select></label>
+<div class="twin"><label class="field"><span>Было, ток/с</span><input id="before" autocomplete="off" inputmode="decimal" value="30"></label><label class="field"><span>Стало, ток/с</span><input id="after" autocomplete="off" inputmode="decimal" value="42"></label></div>
+<div class="twin" hidden id="times"><label class="field"><span>Токенов до</span><input id="n1" autocomplete="off" inputmode="decimal" value="300"></label><label class="field"><span>Токенов после</span><input id="n2" autocomplete="off" inputmode="decimal" value="420"></label></div>
+<label class="field"><span>Длина ответа, токенов</span><input id="len" autocomplete="off" inputmode="decimal" value="500"></label>
+<div class="subbar"><span id="illustration">Введён пример</span><button id="clear" class="plain">Очистить</button></div></div>
+<div class="panel" aria-live="polite" id="speedResult"></div></section>
+<section class="panel seriesBlock" id="series" aria-labelledby="seriesTitle">
+<h2 id="seriesTitle">Сравнить серии замеров до и после настройки</h2>
+<p>Введите от 3 до 30 значений скорости в каждое поле. Разделяйте числа пробелами или переносами строк. Используйте один запрос и одну модель. Время указано только для генерации.</p>
+<div class="seriesLine"><span class="note" id="seriesSource">Учебный пример</span><button type="button" class="plain" id="seriesDemo">Пример</button><button type="button" class="plain" id="seriesReset">Очистить серии</button></div>
+<div class="seriesGrid">
+<label>До настройки, ток/с<textarea id="seriesA" rows="2" spellcheck="false" autocomplete="off" aria-describedby="seriesASummary">29 30 31 30 48</textarea><span id="seriesASummary"></span></label>
+<label>После настройки, ток/с<textarea id="seriesB" rows="2" spellcheck="false" autocomplete="off" aria-describedby="seriesBSummary">34 37 36 35 36</textarea><span id="seriesBSummary"></span></label></div>
+<div class="seriesGrid"><label class="seriesLen">Токенов в ответе<input id="seriesLength" inputmode="numeric" autocomplete="off" value="500"></label><label class="seriesLen">Ответов подряд<input id="seriesCount" inputmode="numeric" autocomplete="off" maxlength="8" value="30" aria-describedby="seriesBatch"></label></div>
+<div class="readout" role="status"><strong id="seriesResult"></strong><p id="seriesBatch"></p><p id="seriesHint"></p></div>
+<p class="note">Под полями показаны медиана, минимум и максимум, а также число замеров n. В примере единичный скачок до 48 ток/с не сдвигает медиану выше 30. После настройки медиана равна 36 ток/с. Для 500 токенов это около 13,89 с вместо 16,67 с.</p>
+<div class="links"><a href="./windows.html">Запустить тест на Windows</a></div></section>
+<aside class="hint" id="time-saved"><h2>На сколько сократится время ответа при росте скорости на 20%?</h2><p>При 30 ток/с на генерацию 600 токенов уйдёт 20 секунд. При 36 ток/с тот же объём займёт 16,67 секунды. Скорость выросла на 20%, а время генерации сократилось на 16,7%. За 30 таких ответов подряд получится сэкономить 100 секунд.</p><p>Разделите число токенов на скорость до и после настройки. Разницу во времени умножьте на число ответов. Расчёт предполагает постоянную скорость и не учитывает загрузку модели, обработку запроса и паузы.</p><a href="#series">Сравнить свои замеры</a></aside><aside class="hint"><h2>Как сравнить два запуска</h2><p>Оставьте одну модель, один запрос и одинаковую длину контекста. Измените только одну настройку. После прогрева сделайте три замера для каждого режима и возьмите среднее по порядку значение из каждой тройки.</p><a href="./ollama.html">Как получить скорость в Ollama</a></aside><div class="links"><a href="./ollama-lm-studio-slower.html">Проверить замедление после обновления по шести замерам</a></div><div class="links"><a href="./ollama-lm-studio-speed.html">Ускорение Ollama и LM Studio · сколько секунд даст настройка GPU?</a></div><div class="links"><a href="./rtx-4060-ollama-lm-studio.html">Тест RTX 4060 в Ollama и LM Studio · Qwen3 4B, 30 замеров скорости</a></div></main>
+<footer><div class="wrap"><span>AI Hardware Optimizer</span><a href="./method.html">Как считаем</a><a href="./guides.html">Инструкции</a><span>Вычисления в браузере</span><a href="./method.html#privacy">Данные сайта</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBody"><button aria-label="Закрыть" class="square" id="dismiss"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="inside"></div></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>

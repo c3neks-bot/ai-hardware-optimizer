@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Calculate generation time for up to 1,000 sequential LLM replies. Compare 3–30 Ollama or LM Studio runs and see how much time a faster setup saves."><meta name="theme-color" content="#f8f9f6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
+<title>Ollama and LM Studio tokens per second calculator · compare runs</title>
+<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/speed.html">
+<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-speed.html">
+<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/speed.html">
+<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-speed.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Hardware Optimizer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Ollama and LM Studio tokens per second calculator · compare runs">
+<meta property="og:description" content="Calculate generation time for up to 1,000 sequential LLM replies. Compare 3–30 Ollama or LM Studio runs and see how much time a faster setup saves.">
+<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/en-speed.html">
+<meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
+<meta property="og:image:alt" content="Exploded view of a graphics card">
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./en-catalog.js" integrity="sha384-vy23xBCJzj7jD9Rc5jrwfdJrJbisxQFcEfRljvIZ5lum3qVf/xFrq5hiKRBmMEI4"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./en-app.js" integrity="sha384-pp84zW9SURCDiZH/1Y8r40stwAUQl2hYTIbtSIm7X46nSbUu+Wx04Si3HdSUcJoD"></script><link rel="stylesheet" href="./series.css" integrity="sha384-WnTXTjiGCBRabuoVm4w4jaG7xoCgeGLk0GIqQerSd45/fDIQ0opIC48MgOKOxP+T"><script defer src="./series-056.js" integrity="sha384-rqZJKg//VDM8iM7x8grLYN+uniOv0xDVLzNcueLRkket3OSuk1WpLZlD4i44E7ua"></script></head>
+<body data-page="speed"><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="./en-index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<nav id="nav" aria-label="Navigation"><a href="./en-models.html" >Model finder</a><a href="./en-vram.html" >VRAM calculator</a><a href="./en-speed.html" aria-current="page">Speed</a><a href="./en-guides.html" >Guides</a></nav>
+<div class="headTools"><a id="switchLanguage" lang="ru" hreflang="ru" class="locale" href="./speed.html" aria-label="Русский" title="Русский">RU</a><button id="saved" class="quiet" title="Saved" aria-label="Saved"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Saved</span><b id="savedCount" hidden></b></button>
+</div><button id="menu" class="square" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="main" class="wrap"><noscript>Enable JavaScript to use the calculators.</noscript><div class="intro"><h1>Generation speed in tokens per second</h1><p>Compare two runs on the same model. Times exclude model loading and prompt processing. <a href="#series">Have several readings? Compare medians</a></p></div>
+<section class="duo"><div class="panel"><h2>Two readings</h2><label class="field"><span>Input</span><select id="mode"><option value="rate">Tokens per second</option><option value="time">Token count and time</option></select></label>
+<div class="twin"><label class="field"><span>Before, tok/s</span><input id="before" autocomplete="off" inputmode="decimal" value="30"></label><label class="field"><span>After, tok/s</span><input id="after" autocomplete="off" inputmode="decimal" value="42"></label></div>
+<div class="twin" hidden id="times"><label class="field"><span>Tokens before</span><input id="n1" autocomplete="off" inputmode="decimal" value="300"></label><label class="field"><span>Tokens after</span><input id="n2" autocomplete="off" inputmode="decimal" value="420"></label></div>
+<label class="field"><span>Reply length in tokens</span><input id="len" autocomplete="off" inputmode="decimal" value="500"></label>
+<div class="subbar"><span id="illustration">Example data</span><button id="clear" class="plain">Clear</button></div></div>
+<div class="panel" aria-live="polite" id="speedResult"></div></section>
+<section class="panel seriesBlock" id="series" aria-labelledby="seriesTitle">
+<h2 id="seriesTitle">Compare benchmark runs before and after tuning</h2>
+<p>Enter 3 to 30 generation rates in each field, separated by spaces or new lines. Use the same prompt and model. The time estimate covers generation only.</p>
+<div class="seriesLine"><span class="note" id="seriesSource">Example data</span><button type="button" class="plain" id="seriesDemo">Example</button><button type="button" class="plain" id="seriesReset">Clear sets</button></div>
+<div class="seriesGrid">
+<label>Before, tok/s<textarea id="seriesA" rows="2" spellcheck="false" autocomplete="off" aria-describedby="seriesASummary">29 30 31 30 48</textarea><span id="seriesASummary"></span></label>
+<label>After, tok/s<textarea id="seriesB" rows="2" spellcheck="false" autocomplete="off" aria-describedby="seriesBSummary">34 37 36 35 36</textarea><span id="seriesBSummary"></span></label></div>
+<div class="seriesGrid"><label class="seriesLen">Tokens per reply<input id="seriesLength" inputmode="numeric" autocomplete="off" value="500"></label><label class="seriesLen">Sequential replies<input id="seriesCount" inputmode="numeric" autocomplete="off" maxlength="8" value="30" aria-describedby="seriesBatch"></label></div>
+<div class="readout" role="status"><strong id="seriesResult"></strong><p id="seriesBatch"></p><p id="seriesHint"></p></div>
+<p class="note">Each field shows the median, the minimum and maximum, and the number of runs n. In the example a single spike to 48 tok/s leaves the median at 30. After tuning the median is 36 tok/s. That gives about 13.89 s for 500 tokens instead of 16.67 s.</p>
+<div class="links"><a href="./en-windows.html">Benchmark on Windows</a></div></section>
+<aside class="hint" id="time-saved"><h2>How much time does a 20% increase in tokens per second save?</h2><p>At 30 tokens per second, generating 600 tokens takes 20 seconds. At 36 tokens per second it takes 16.67 seconds. Throughput rose by 20%, while generation time fell by 16.7%. Across 30 consecutive replies that saves 100 seconds.</p><p>Divide the token count by each rate. Multiply the time difference by the number of replies. This estimate assumes a constant rate and excludes model loading, prompt processing and pauses.</p><a href="#series">Compare your own runs</a></aside><aside class="hint"><h2>How to compare runs</h2><p>Keep the model, prompt and context length the same. Change one setting. Warm up each setup, take three readings and compare the middle value of each sorted set.</p><a href="./en-ollama.html">Measure speed in Ollama</a></aside><div class="links"><a href="./en-ollama-lm-studio-slower.html">Check for a slowdown after an update with six readings</a></div><div class="links"><a href="./en-ollama-lm-studio-speed.html">Ollama and LM Studio · How many seconds can GPU tuning save?</a></div><div class="links"><a href="./en-rtx-4060-ollama-lm-studio.html">RTX 4060 in Ollama and LM Studio · 30 speed measurements with Qwen3 4B</a></div></main>
+<footer><div class="wrap"><span>AI Hardware Optimizer</span><a href="./en-method.html">Method</a><a href="./en-guides.html">Guides</a><span>Calculations run in your browser</span><a href="./en-method.html#privacy">Site data</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBody"><button aria-label="Close" class="square" id="dismiss"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="inside"></div></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>

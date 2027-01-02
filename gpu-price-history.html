@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Графики цен на GeForce и Radeon. Сравните цены на RTX 3060, 5060 Ti, 5070 и другие видеокарты в рублях и долларах."><meta name="theme-color" content="#f8f9f6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com/c3neks-bot/ai-hardware-optimizer/main/feed/prices.json; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
+<title>История цен на видеокарты · RTX и Radeon</title>
+<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/gpu-price-history.html">
+<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-gpu-price-history.html">
+<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/gpu-price-history.html">
+<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/gpu-price-history.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Hardware Optimizer">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="История цен на видеокарты · RTX и Radeon">
+<meta property="og:description" content="Графики цен на GeForce и Radeon. Сравните цены на RTX 3060, 5060 Ti, 5070 и другие видеокарты в рублях и долларах.">
+<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/gpu-price-history.html">
+<meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
+<meta property="og:image:alt" content="Видеокарта в разборе">
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./catalog.js" integrity="sha384-MMaKmSqarvQMFZEyBOOoc+I9FoDdEC6i2wqdZALMha327mZz7kXkiQcAWBiZKf32"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./app.js" integrity="sha384-L2CWvbw6+2MwIvC5+VJu814yYRVEzdI5ET+3SpuXvPDUGtzNuJ9caNTjxV0k3nRE"></script><link rel="stylesheet" href="./bench.css" integrity="sha384-UrYFEe42vA0jNSuSyTq4lG7APGwxY7QJorJdpHW0eLmAkprwZfVRhTb4/g/m5BZu"><link rel="stylesheet" href="./history.css" integrity="sha384-soFaVc6vSJkelMWa4xOcXTpP/23uVQyvQ3oUszmmfM1H5CHrjz/Auy9+8OyhOfRV"><script defer src="./history.js" integrity="sha384-bsWGBs7td7Wx4XGzxmMbdRDmoxZYOhDpqU5vRHNOGLAadtHuBnJA/iZf0pK3dTmh"></script></head>
+<body data-page="method"><a href="#main" class="skip">К содержимому</a><header><div class="wrap top"><a href="./index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<nav id="nav" aria-label="Разделы"><a href="./models.html" >Подбор моделей</a><a href="./vram.html" >Калькулятор VRAM</a><a href="./speed.html" >Скорость</a><a href="./guides.html" >Инструкции</a></nav>
+<div class="headTools"><a id="switchLanguage" lang="en" hreflang="en" class="locale" href="./en-gpu-price-history.html" aria-label="English" title="English">EN</a><button id="saved" class="quiet" title="Избранное" aria-label="Избранное"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Избранное</span><b id="savedCount" hidden></b></button>
+</div><button id="menu" class="square" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="main" class="wrap"><div id="hp">
+<div class="intro"><h1>История цен на видеокарты</h1><p>Посмотрите, как менялась цена конкретной карты в декабре, или выберите ежедневные минимумы по рынку России и США.</p></div>
+<noscript>Чтобы открыть графики, включите JavaScript.</noscript>
+<section id="filters">
+<label>Какие цены показать<select id="market"><option value="sku">Модификации · декабрь 2026 · ₽</option><option value="RUB">Рынок России · ₽</option><option value="USD">Рынок США · $</option></select></label>
+<label>Видеокарта<select id="cardPick"></select></label>
+<label>Период<select id="days"><option value="7">7 дней</option><option value="30" selected>30 дней</option><option value="90">90 дней</option></select></label></section>
+<section class="hpPanel">
+<div id="sample" class="hpLabel"></div><h2 id="series"></h2><p id="modeNote"></p>
+<div class="hpStats" aria-live="polite"><span>Последняя цена<b id="last">—</b></span><span>Минимум<b id="min">—</b></span><span>Максимум<b id="max">—</b></span><span>Изменение<b id="delta">—</b></span></div>
+<output id="readout" for="inspect"></output><svg id="plot" role="img" aria-label="Динамика цен. Значения приведены в таблице ниже."></svg>
+<input type="range" min="0" max="1" id="inspect" aria-label="Выбрать дату на графике">
+<p id="hint"></p><a id="sourceLink" rel="noreferrer"></a>
+<details><summary>Даты и цены</summary><table><thead><tr><th>Дата</th><th>Цена</th></tr></thead><tbody id="records"></tbody></table></details></section>
+<section class="hpPanel"><h2 id="barTitle"></h2>
+<p>Выберите строку, чтобы открыть историю рыночного минимума. Данные собираем с 31 декабря 2026 года.</p>
+<div id="bars"></div><h3 id="asof">Цены на видеокарты</h3>
+<p id="priceWarning" class="bError" hidden>Цены старше трёх дней. Проверьте стоимость перед выбором карты.</p>
+<div class="fresh"><label class="bOnly"><input type="checkbox" id="autoPrices"> Автоматически обновлять цены с GitHub</label>
+<p>Если включить автообновление, браузер получит общий файл цен с raw.githubusercontent.com. GitHub увидит IP-адрес и технические данные запроса. Бюджет, модель и ваши цены не передаются. Выбор и прайс сохраняются в браузере, если хранилище доступно. При отключении они удаляются.</p>
+<small>Сбор цен запланирован раз в сутки. После включения проверяем прайс при открытии и раз в сутки в активной вкладке. При ошибке остаётся предыдущая версия.</small>
+<span id="refreshStatus" role="status"></span><button hidden id="tryAgain">Проверить сейчас</button></div>
+<p id="ruPrice">Россия. Минимальные цены в таблице <a href="https://itvse.ru/stati/ceny-na-videokarty/" rel="noreferrer">IT ВСЁ ↗</a>.</p>
+<p id="usPrice">США. Минимальные цены предложений с доставкой из <a href="https://www.gpurestock.com/" rel="noreferrer">GPU Restock ↗</a> без Amazon, округляем вверх до доллара.</p>
+<div class="links"><a class="dark" href="./gpu-budget.html">Подобрать карту по бюджету</a><a href="./rtx-3060-vs-5060-llm.html">RTX 3060 vs RTX 5060</a></div></section>
+<section class="hpPanel"><h2>Цены 13 модификаций в декабре 2026 года</h2>
+ <p>Диапазон по 160 записям в таблицах IT ВСЁ. Каждая строка ведёт к конкретной плате. Это минимум и максимум среди доступных дат, которые могут не охватывать весь месяц.</p>
+ <div class="hpScroll" tabindex="0"><table><thead><tr><th>Карта</th><th>Мин.</th><th>Макс.</th><th>Дат</th></tr></thead><tbody><tr><th scope="row"><a href="https://itvse.ru/product/palit-geforce-rtx-3050-stormx-v1-6-gb-ne63050018je-1072f/" rel="noreferrer">RTX 3050 · 6 ГБ</a></th><td>28 560 ₽</td><td>29 770 ₽</td><td>14</td></tr><tr><th scope="row"><a href="https://itvse.ru/product/afox-geforce-rtx-3050-gaming-af3050-8gd6h7-v2/" rel="noreferrer">RTX 3050 · 8 ГБ</a></th><td>36 603 ₽</td><td>37 292 ₽</td><td>15</td></tr><tr><th scope="row"><a href="https://itvse.ru/product/palit-nvidia-geforce-rtx-3060-pa-rtx3060-infinity-2-oc-12gb-infinity-2/" rel="noreferrer">RTX 3060 · 12 ГБ</a></th><td>45 140 ₽</td><td>47 830 ₽</td><td>14</td></tr><tr><th scope="row"><a href="https://itvse.ru/product/gigabyte-radeon-rx-7600-gv-r76gaming-oc-8gd/" rel="noreferrer">RX 7600 · 8 ГБ</a></th><td>49 630 ₽</td><td>61 340 ₽</td><td>15</td></tr><tr><th scope="row"><a href="https://itvse.ru/product/msi-geforce-rtx-5060-shadow-2x-oc-max-geforce-rtx-5060-8g-shadow-2x-oc-max/" rel="noreferrer">RTX 5060 · 8 ГБ</a></th><td>64 760 ₽</td><td>69 990 ₽</td><td>3</td></tr><tr><th scope="row"><a href="https://itvse.ru/product/gigabyte-geforce-rtx-5060-ti-windforce-max-oc-gv-n506twf2max-oc-8gd/" rel="noreferrer">RTX 5060 Ti · 8 ГБ</a></th><td>69 420 ₽</td><td>86 450 ₽</td><td>15</td></tr><tr><th scope="row"><a href="https://itvse.ru/product/sapphire-radeon-rx-9060-xt-pure-16-gb-11350-02-20g/" rel="noreferrer">RX 9060 XT · 16 ГБ</a></th><td>79 770 ₽</td><td>112 900 ₽</td><td>15</td></tr><tr><th scope="row"><a href="https://itvse.ru/product/pci-e-gigabyte-geforce-rtx-5060-ti-eagle-oc-gv-n506teagle-oc-16gd-16gb-gddr7-128bit-3-dp-h/" rel="noreferrer">RTX 5060 Ti · 16 ГБ</a></th><td>105 220 ₽</td><td>123 509 ₽</td><td>15</td></tr><tr><th scope="row"><a href="https://itvse.ru/product/gigabyte-geforce-rtx-5070-windforce-oc-sff-gv-n5070wf3oc-12gd/" rel="noreferrer">RTX 5070 · 12 ГБ</a></th><td>124 330 ₽</td><td>139 350 ₽</td><td>12</td></tr><tr><th scope="row"><a href="https://itvse.ru/product/pci-e-asrock-radeon-rx-9070-xt-stell-legend-rx9070xt-sl-16g-16gb-gddr6-256bit-4nm-2970-200/" rel="noreferrer">RX 9070 XT · 16 ГБ</a></th><td>131 456 ₽</td><td>156 252 ₽</td><td>15</td></tr><tr><th scope="row"><a href="https://itvse.ru/product/palit-geforce-rtx-5070-ti-gamingpro-s-16-gb-ne7507t019t2-gb2031u/" rel="noreferrer">RTX 5070 Ti · 16 ГБ</a></th><td>181 150 ₽</td><td>221 874 ₽</td><td>15</td></tr><tr><th scope="row"><a href="https://itvse.ru/product/palit-nvidia-geforce-rtx-5080-pa-rtx5080-infinity-3-16gb-infinity-3/" rel="noreferrer">RTX 5080 · 16 ГБ</a></th><td>229 990 ₽</td><td>257 430 ₽</td><td>10</td></tr><tr><th scope="row"><a href="https://itvse.ru/product/palit-geforce-rtx-5090-gamerock-32-gb-ne75090019r5-gb2020g/" rel="noreferrer">RTX 5090 · 32 ГБ</a></th><td>844 950 ₽</td><td>844 950 ₽</td><td>2</td></tr></tbody></table></div></section><h2>Почему цены на одну видеокарту отличаются?</h2>
+<p>В архиве за декабрь хранятся опубликованные даты изменения цены конкретной платы. У разных производителей и версий с 8 и 16 ГБ цены различаются. Рыночный график показывает минимальную цену среди доступных предложений для одного чипа и объёма памяти. Самая дешёвая плата может меняться каждый день.</p><br>
+<p>Период отсчитывается от даты прайса, а в архиве от конца декабря. Храним до 90 дней рыночных цен, пропуски не заполняем. Без автообновления доступен снимок от 31 декабря 2026 года. Доставка и налоги могут изменить итоговую стоимость.</p>
+</div></main>
+<footer><div class="wrap"><span>AI Hardware Optimizer</span><a href="./method.html">Как считаем</a><a href="./guides.html">Инструкции</a><span>Вычисления в браузере</span><a href="./method.html#privacy">Данные сайта</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBody"><button aria-label="Закрыть" class="square" id="dismiss"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="inside"></div></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>

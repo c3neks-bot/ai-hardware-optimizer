@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare GPU prices and VRAM for Qwen3, DeepSeek, Mistral and other GGUF models. Set a budget in USD or RUB and test your own offers."><meta name="theme-color" content="#f8f9f6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com/c3neks-bot/ai-hardware-optimizer/main/feed/prices.json; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
+<title>Which GPU fits your local LLM? GPU budget calculator — AI Hardware Optimizer</title>
+<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/gpu-budget.html">
+<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-gpu-budget.html">
+<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/gpu-budget.html">
+<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-gpu-budget.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Hardware Optimizer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Which GPU fits your local LLM? GPU budget calculator — AI Hardware Optimizer">
+<meta property="og:description" content="Compare GPU prices and VRAM for Qwen3, DeepSeek, Mistral and other GGUF models. Set a budget in USD or RUB and test your own offers.">
+<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/en-gpu-budget.html">
+<meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
+<meta property="og:image:alt" content="Exploded view of a graphics card">
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./en-catalog.js" integrity="sha384-vy23xBCJzj7jD9Rc5jrwfdJrJbisxQFcEfRljvIZ5lum3qVf/xFrq5hiKRBmMEI4"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./en-app.js" integrity="sha384-pp84zW9SURCDiZH/1Y8r40stwAUQl2hYTIbtSIm7X46nSbUu+Wx04Si3HdSUcJoD"></script><link rel="stylesheet" href="./fit.css" integrity="sha384-4N5j8QQj81tAYX+rpM53eJTE32w9rIYBPcm90JA69XDraAAW3uxif2/4CS1bNlc3"><link rel="stylesheet" href="./budget.css" integrity="sha384-HOOm35EuCcf3v1NbgexQ2IiuhBxyD9y35r6hwxXxWjXtcYkjVeWKjTHq9RxDwuFp"><script defer src="./budget.js" integrity="sha384-1FCw/y6QSmMqvE0MJQQZjBmIn8p+DLLDxvkocrNMDLcldOVZBWQPD/4/49M27ic+"></script></head>
+<body data-page="budget"><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="./en-index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<nav id="nav" aria-label="Navigation"><a href="./en-models.html">Model finder</a><a href="./en-vram.html" >VRAM calculator</a><a href="./en-speed.html" >Speed</a><a href="./en-guides.html" >Guides</a></nav>
+<div class="headTools"><a id="switchLanguage" lang="ru" hreflang="ru" class="locale" href="./gpu-budget.html" aria-label="Русский" title="Русский">RU</a><button id="saved" class="quiet" title="Saved" aria-label="Saved"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Saved</span><b id="savedCount" hidden></b></button>
+</div><button id="menu" class="square" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="main" class="wrap"><div id="chooser"><div class="intro"><h1>Find a GPU for your local LLM</h1><p>Choose a model and a budget for one GPU. Compare prices and check if the model, prompt and reply fit in VRAM.</p></div>
+<noscript>Enable JavaScript to compare GPUs.</noscript>
+<div class="bGrid"><div class="bInputs">
+<label class="bWide">Model<select id="target"></select></label>
+<label>GPU budget<input type="text" inputmode="numeric" maxlength="12" autocomplete="off" id="money"></label><label>Market and currency<select id="currency"><option value="RUB">₽ · RUB</option><option value="USD">$ · USD</option></select></label>
+<label>Context<select id="bctx"></select></label><label>GGUF weights<select id="bquant"></select></label>
+<label>Chip vendor<select id="vendor"><option value="">All</option><option value="RTX">NVIDIA</option><option value="RX">AMD</option><option value="Arc">Intel</option></select></label><label>Extra headroom<select id="margin"><option value="0.5">0.5 GiB</option><option value="0">No margin</option><option value="1">1 GiB</option><option value="2">2 GiB</option></select></label>
+<details><summary>KV cache, reserve and runtime</summary><div class="bFields">
+<label>KV cache<select id="bkv"></select></label><label>Other apps<select id="breserve"></select></label><label>Runtime<select id="bbuffer"></select></label></div></details></div>
+<div class="bOutput" role="status" aria-atomic="true"><span class="fitTag">VRAM needed with margin</span>
+<strong id="need">—</strong><p id="pieces"></p><div id="recommend"></div><span id="marketNote"></span></div></div>
+<section class="bPrices"><h3 id="asof">GPU prices</h3>
+<p id="priceWarning" class="bError" hidden>Prices are over three days old. Check current quotes before choosing a card.</p>
+<div class="fresh"><label class="bOnly"><input type="checkbox" id="autoPrices"> Automatically update prices from GitHub</label>
+<p>If you enable updates, the browser fetches one public price file from raw.githubusercontent.com. GitHub receives your IP address and technical request data. The budget, model and your own prices stay local. Your preference and prices from the feed are stored in the browser when possible and removed when you switch updates off.</p>
+<small>The daily collection runs on GitHub. Once enabled, the browser checks on page load and daily in an active tab. Failed updates keep the previous data.</small>
+<span id="refreshStatus" role="status"></span><button hidden id="tryAgain">Check now</button></div>
+<p id="ruPrice">Russia. Minimum listed prices from <a href="https://itvse.ru/stati/ceny-na-videokarty/" rel="noreferrer">IT ВСЁ ↗</a>.</p>
+<p id="usPrice">US. Lowest shippable prices listed by <a href="https://www.gpurestock.com/" rel="noreferrer">GPU Restock ↗</a> excluding Amazon, rounded up to whole dollars.</p>
+<small>The markets are independent. Enter whole prices including shipping and taxes. Your own prices override the feed until reload.</small>
+<div class="links"><a href="./en-gpu-price-history.html">GPU price history ↗</a></div><div class="bAdd"><label>Add or update a GPU<select id="extraCard"></select></label><label>Your price<input type="text" inputmode="numeric" maxlength="12" autocomplete="off" id="offer"></label><button id="addOffer">Apply price</button></div>
+<p class="bError" role="alert" id="offerError" hidden>Enter a price from 1 to 999999999 using digits only.</p>
+<span role="status" id="savedPrice"></span><label class="bOnly"><input id="ownOnly" type="checkbox"> Compare only my prices</label>
+<details><summary>Edit the price list</summary><p>Clear a price to exclude the card. Reset removes edits for the selected currency.</p><div id="prices"></div>
+<button id="resetPrices">Reset this price list</button></details>
+<p id="invalid" class="bError" role="alert" hidden>Invalid prices are excluded. Enter whole numbers using digits only.</p></section>
+<h2>Compare price and memory</h2><p class="bExplain">Lowest price first. More VRAM wins a tie. Free memory includes your extra headroom. Each GB of card capacity counts as one GiB.</p><ul id="matches"></ul>
+<h2>How much VRAM does Qwen3 14B need?</h2>
+<p class="bExplain">With Q4_K_M weights and F16 cache at 4,096 tokens the estimate is 10.51 GiB including 1 GiB for other apps and 0.5 GiB for the runtime. A 12 GB GPU leaves about 1.49 GiB. At 16,384 tokens the estimate reaches 12.38 GiB before the extra margin. Try 16 GB or reduce the context.</p>
+<p class="bExplain">Estimates cover one session fully loaded on one GPU. Check runtime and cache support, power supply, connectors and case clearance before buying. Speed, stock and compatibility are outside the calculation. The 6 GB RTX 3050, RX 9060 XT and RX 9070 open a generic profile with matching VRAM.</p>
+<div class="links"><a href="./en-rtx-3060-vs-5060-llm.html">RTX 3060 12 GB vs RTX 5060 8 GB for local LLMs</a><a href="./en-method.html">Method</a><a href="./en-models.html">What fits my PC?</a><a href="./en-windows.html">Benchmark on Windows</a></div><div class="fitNav"><strong>Desktop GPU guides</strong><a lang="en" href="./en-rtx-3060.html">RTX 3060</a><a lang="en" href="./en-rtx-4060-8gb.html">RTX 4060</a><a lang="en" href="./en-rtx-5060.html">RTX 5060</a><a lang="en" href="./en-rtx-5060-ti.html">RTX 5060 Ti</a><a lang="en" href="./en-rtx-5070.html">RTX 5070</a><a lang="en" href="./en-rtx-4090.html">RTX 4090</a><a lang="en" href="./en-rtx-5090.html">RTX 5090</a></div></div></main>
+<footer><div class="wrap"><span>AI Hardware Optimizer</span><a href="./en-method.html">Method</a><a href="./en-guides.html">Guides</a><span>Calculations run in your browser</span><a href="./en-method.html#privacy">Site data</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBody"><button aria-label="Close" class="square" id="dismiss"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="inside"></div></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>

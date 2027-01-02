@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="120 measurements on one 8 GB GPU. Compare Qwen3 4B and 14B generation rates in Ollama and LM Studio and estimate the time for your own reply length."><meta name="theme-color" content="#f8f9f6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
+<title>Qwen3 4B vs 14B on an RTX 4060 8 GB · Ollama and LM Studio</title>
+<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/qwen3-4b-vs-14b.html">
+<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-qwen3-4b-vs-14b.html">
+<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/qwen3-4b-vs-14b.html">
+<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-qwen3-4b-vs-14b.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Hardware Optimizer">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Qwen3 4B vs 14B on an RTX 4060 8 GB · Ollama and LM Studio">
+<meta property="og:description" content="120 measurements on one 8 GB GPU. Compare Qwen3 4B and 14B generation rates in Ollama and LM Studio and estimate the time for your own reply length.">
+<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/en-qwen3-4b-vs-14b.html">
+<meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
+<meta property="og:image:alt" content="Exploded view of a graphics card">
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./en-catalog.js" integrity="sha384-vy23xBCJzj7jD9Rc5jrwfdJrJbisxQFcEfRljvIZ5lum3qVf/xFrq5hiKRBmMEI4"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./en-app.js" integrity="sha384-pp84zW9SURCDiZH/1Y8r40stwAUQl2hYTIbtSIm7X46nSbUu+Wx04Si3HdSUcJoD"></script><link rel="stylesheet" href="./bench.css" integrity="sha384-UrYFEe42vA0jNSuSyTq4lG7APGwxY7QJorJdpHW0eLmAkprwZfVRhTb4/g/m5BZu"><script defer src="./en-saved-time.js" integrity="sha384-fAsLgCcND9bEDIBWFvidMNg1c1MDxKZSWWpf6AUhYds+M+6TzfNbwDImCIbZ0c+q"></script></head>
+<body data-page="method"><a href="#main" class="skip">Skip to content</a><header><div class="wrap top"><a href="./en-index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<nav id="nav" aria-label="Navigation"><a href="./en-models.html" >Model finder</a><a href="./en-vram.html" >VRAM calculator</a><a href="./en-speed.html" >Speed</a><a href="./en-guides.html" >Guides</a></nav>
+<div class="headTools"><a id="switchLanguage" lang="ru" hreflang="ru" class="locale" href="./qwen3-4b-vs-14b.html" aria-label="Русский" title="Русский">RU</a><button id="saved" class="quiet" title="Saved" aria-label="Saved"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Saved</span><b id="savedCount" hidden></b></button>
+</div><button id="menu" class="square" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="main" class="wrap"><noscript>Enable JavaScript to use the calculators.</noscript><article class="article"><div class="intro"><h1>Qwen3 4B vs 14B on an 8 GB RTX 4060</h1>
+<p>How long does it take to generate 128 tokens? In our second Ollama test, the default settings gave about <strong>1.50 seconds for 4B</strong> and <strong>10.08 seconds for 14B</strong>. Tuning GPU layers brought 14B down to 9.76 seconds. Those estimates cover generation after warm-up. We did not score answer quality.</p></div>
+<p class="note">December 29, 2026 · Qwen3 Q4_K_M · RTX 4060 8 GB · Ryzen 7 7800X3D · 32 GB RAM · Windows</p>
+<h2>How much did tuning change the speed?</h2>
+<p>Read each pair as <strong>default → candidate</strong> in tokens per second. We retested both profiles within each run. Each number is the median of three generations. Bold percentages mark profiles that passed our threshold in that run.</p>
+<div class="benchWrap" role="region" aria-label="Generation rates in tokens per second" tabindex="0"><table class="bench"><thead><tr><th scope="col">Model</th><th scope="col">Run 1</th><th scope="col">Run 2</th></tr></thead><tbody>
+<tr><th scope="row">Ollama · 4B</th><td>83.32 → 82.88<br>−0.53%</td><td>85.51 → 83.38<br>−2.50%</td></tr>
+<tr><th scope="row">Ollama · 14B</th><td>12.65 → 13.16<br><strong>+4.03%</strong></td><td>12.70 → 13.11<br><strong>+3.22%</strong></td></tr>
+<tr><th scope="row">LM Studio · 4B</th><td>81.98 → 82.74<br>+0.93%</td><td>82.88 → 82.81<br>−0.08%</td></tr>
+<tr><th scope="row">LM Studio · 14B</th><td>12.39 → 12.23<br>−1.31%</td><td>12.07 → 12.50<br><strong>+3.57%</strong></td></tr>
+</tbody></table></div>
+<p class="note">We calculated percentages before rounding the rates. The arrows compare two settings of the same model. To compare sizes, read the first number in each row for the same engine and run.</p>
+<h2>Which settings would we keep?</h2>
+<p><strong>4B.</strong> We kept the defaults in both engines. In Ollama the default alone went from 83.32 to 85.51 tok/s between runs. That 2.63% variation exceeded the effect of either retested 4B profile in that engine. <a href="./en-qwen3-4b-repeat.html">Explore the 60 measurements for 4B</a>.</p>
+<p><strong>14B in Ollama.</strong> The weights alone exceeded available VRAM. We tried requesting 26 and 27 GPU layers with a batch size of 256. The 27-layer profile won in both runs. At 128 tokens the second result saves roughly a third of a second. Available memory and the engine determine actual placement.</p>
+<p><strong>14B in LM Studio.</strong> The candidate was slower on the first run. A 65.85% GPU offload request passed on the second. We would retest before keeping that setting. For this pairing we used a test build from the same source with an isolated CLI profile.</p>
+<h2>Estimate the wait for your reply</h2>
+<p>Divide output tokens by tokens per second. For example, 128 ÷ 12.70 gives 10.08 seconds. Compare the default profiles of the two models or try tuning 14B alone. Values for longer replies are projections.</p>
+<section class="panel" aria-label="Time savings calculator"><strong>Use final rates from run 2</strong><div class="links"><button type="button" class="plain" data-tps="12.70/85.51">Ollama · 14B → 4B</button><button type="button" class="plain" data-tps="12.07/82.88">LM Studio · 14B → 4B</button><button type="button" class="plain" data-tps="12.70/13.11">Ollama · tune 14B</button></div><div class="twin"><label class="field"><span>Before, tok/s</span><input id="oldTps" maxlength="12" inputmode="decimal" autocomplete="off" value="12.70"></label><label class="field"><span>After, tok/s</span><input id="newTps" maxlength="12" inputmode="decimal" autocomplete="off" value="85.51"></label></div><div class="twin"><label class="field"><span>Tokens per reply</span><input id="tokensOut" maxlength="12" inputmode="numeric" autocomplete="off" value="128"></label><label class="field"><span>Replies per day</span><input id="requestsDay" maxlength="12" inputmode="numeric" autocomplete="off" value="20"></label></div><p><strong id="savedTime" role="status" aria-live="polite"></strong></p><p class="note">The table shows rounded speeds. The calculator assumes a constant generation rate and excludes model loading, prompt processing and time in a queue.</p></section>
+<h2>How we collected 120 measurements</h2>
+<ol><li>We tested both model sizes twice in Ollama 0.40.26 and twice in LM Studio with llmster 0.1.6-1. We used the same integer sequence prompt, context length 4,096, temperature 0 and 128 generated tokens per reading.</li>
+<li>Each of eight runs had five rounds. We measured the default, two candidates, the faster candidate again and the default again. Each round had a separate warm-up and three timed replies. That gives 40 warm-ups and 120 timed generations.</li>
+<li>For 4B we compared four and eight CPU threads at batch size 256 in Ollama. In LM Studio we compared Flash Attention on with batch size 256 and off with 512. For 14B we tested partial GPU offload. LM Studio received GPU fractions of 63.42% and 65.85%.</li>
+<li>Both comparisons within a run had to gain at least 3% and match or exceed the change in default speed. For each of the four qualifying rounds, the fastest reading had to stay within 12% of the slowest.</li></ol>
+<p>These local tests used version 0.6. No engine update or permanent profile change was made. With the free beta, run two tests separately and save both TXT reports. If speed matters most, try 4B first and check its answers on your tasks before choosing a model.</p>
+<div class="links"><a class="dark" href="./en-windows.html">Download the free Windows beta</a><a href="./en-speed.html">Speed calculator</a><a href="./en-vram.html">Estimate VRAM</a></div>
+</article></main>
+<footer><div class="wrap"><span>AI Hardware Optimizer</span><a href="./en-method.html">Method</a><a href="./en-guides.html">Guides</a><span>Calculations run in your browser</span><a href="./en-method.html#privacy">Site data</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBody"><button aria-label="Close" class="square" id="dismiss"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="inside"></div></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>

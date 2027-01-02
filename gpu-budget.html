@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Сравните видеокарты по цене и памяти для Qwen3, DeepSeek, Mistral и других моделей GGUF. Укажите бюджет в рублях или долларах и проверьте свои цены."><meta name="theme-color" content="#f8f9f6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://raw.githubusercontent.com/c3neks-bot/ai-hardware-optimizer/main/feed/prices.json; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; manifest-src 'none'">
+<title>Какую видеокарту купить для локальной нейросети? Подбор по бюджету — AI Hardware Optimizer</title>
+<link rel="alternate" hreflang="ru" href="https://akateshi.gitverse.site/ai-hardware-optimizer/gpu-budget.html">
+<link rel="alternate" hreflang="en" href="https://akateshi.gitverse.site/ai-hardware-optimizer/en-gpu-budget.html">
+<link rel="alternate" hreflang="x-default" href="https://akateshi.gitverse.site/ai-hardware-optimizer/gpu-budget.html">
+<link rel="canonical" href="https://akateshi.gitverse.site/ai-hardware-optimizer/gpu-budget.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Hardware Optimizer">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Какую видеокарту купить для локальной нейросети? Подбор по бюджету — AI Hardware Optimizer">
+<meta property="og:description" content="Сравните видеокарты по цене и памяти для Qwen3, DeepSeek, Mistral и других моделей GGUF. Укажите бюджет в рублях или долларах и проверьте свои цены.">
+<meta property="og:url" content="https://akateshi.gitverse.site/ai-hardware-optimizer/gpu-budget.html">
+<meta property="og:image" content="https://c3neks-bot.github.io/ai-hardware-optimizer/gpu.jpg">
+<meta property="og:image:alt" content="Видеокарта в разборе">
+<link rel="icon" href="./mark.svg" type="image/svg+xml"><link rel="preload" as="font" href="./Onest.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./site.css" integrity="sha384-1TqW1ASgz3v1WelFgKOsRmXkBowONjC2vMDC9MH011M4Ix2UujqK6v6mKf3X9uKf"><script defer src="./icons.js" integrity="sha384-mFodQG9heoVrgc53ig5dPmC9JCgoL0jpyrMk3j29wQslow0yK4A+M9pHfqu7jr3B"></script><script defer src="./catalog.js" integrity="sha384-MMaKmSqarvQMFZEyBOOoc+I9FoDdEC6i2wqdZALMha327mZz7kXkiQcAWBiZKf32"></script><script defer src="./engine.js" integrity="sha384-6w+unkHvt8I+OgJxBNxTgfoIptXfV1jFz9Hj2/WQOxTTYEeYMMY2sbRkFEkyfeys"></script><script defer src="./app.js" integrity="sha384-L2CWvbw6+2MwIvC5+VJu814yYRVEzdI5ET+3SpuXvPDUGtzNuJ9caNTjxV0k3nRE"></script><link rel="stylesheet" href="./fit.css" integrity="sha384-4N5j8QQj81tAYX+rpM53eJTE32w9rIYBPcm90JA69XDraAAW3uxif2/4CS1bNlc3"><link rel="stylesheet" href="./budget.css" integrity="sha384-HOOm35EuCcf3v1NbgexQ2IiuhBxyD9y35r6hwxXxWjXtcYkjVeWKjTHq9RxDwuFp"><script defer src="./budget.js" integrity="sha384-1FCw/y6QSmMqvE0MJQQZjBmIn8p+DLLDxvkocrNMDLcldOVZBWQPD/4/49M27ic+"></script></head>
+<body data-page="budget"><a href="#main" class="skip">К содержимому</a><header><div class="wrap top"><a href="./index.html" class="brand"><img width="37" height="37" src="./mark.svg" alt="">AI Hardware <span>Optimizer</span></a>
+<nav id="nav" aria-label="Разделы"><a href="./models.html">Подбор моделей</a><a href="./vram.html" >Калькулятор VRAM</a><a href="./speed.html" >Скорость</a><a href="./guides.html" >Инструкции</a></nav>
+<div class="headTools"><a id="switchLanguage" lang="en" hreflang="en" class="locale" href="./en-gpu-budget.html" aria-label="English" title="English">EN</a><button id="saved" class="quiet" title="Избранное" aria-label="Избранное"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Z"/></svg><span>Избранное</span><b id="savedCount" hidden></b></button>
+</div><button id="menu" class="square" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div></header>
+<main id="main" class="wrap"><div id="chooser"><div class="intro"><h1>Видеокарта под вашу нейросеть</h1><p>Выберите модель и бюджет на одну карту. Сравним цены и проверим, хватит ли видеопамяти на весь запрос и ответ.</p></div>
+<noscript>Для расчёта включите JavaScript.</noscript>
+<div class="bGrid"><div class="bInputs">
+<label class="bWide">Нейросеть<select id="target"></select></label>
+<label>Бюджет на карту<input type="text" inputmode="numeric" maxlength="12" autocomplete="off" id="money"></label><label>Рынок и валюта<select id="currency"><option value="RUB">₽ · RUB</option><option value="USD">$ · USD</option></select></label>
+<label>Контекст<select id="bctx"></select></label><label>Файл GGUF<select id="bquant"></select></label>
+<label>Производитель чипа<select id="vendor"><option value="">Все</option><option value="RTX">NVIDIA</option><option value="RX">AMD</option><option value="Arc">Intel</option></select></label><label>Дополнительный запас<select id="margin"><option value="0.5">0,5 ГиБ</option><option value="0">Без запаса</option><option value="1">1 ГиБ</option><option value="2">2 ГиБ</option></select></label>
+<details><summary>KV-кэш, резерв и память движка</summary><div class="bFields">
+<label>KV-кэш<select id="bkv"></select></label><label>Для других приложений<select id="breserve"></select></label><label>Для движка<select id="bbuffer"></select></label></div></details></div>
+<div class="bOutput" role="status" aria-atomic="true"><span class="fitTag">Нужно видеопамяти с запасом</span>
+<strong id="need">—</strong><p id="pieces"></p><div id="recommend"></div><span id="marketNote"></span></div></div>
+<section class="bPrices"><h3 id="asof">Цены на видеокарты</h3>
+<p id="priceWarning" class="bError" hidden>Цены старше трёх дней. Проверьте стоимость перед выбором карты.</p>
+<div class="fresh"><label class="bOnly"><input type="checkbox" id="autoPrices"> Автоматически обновлять цены с GitHub</label>
+<p>Если включить автообновление, браузер получит общий файл цен с raw.githubusercontent.com. GitHub увидит IP-адрес и технические данные запроса. Бюджет, модель и ваши цены не передаются. Выбор и прайс сохраняются в браузере, если хранилище доступно. При отключении они удаляются.</p>
+<small>Сбор цен запланирован раз в сутки. После включения проверяем прайс при открытии и раз в сутки в активной вкладке. При ошибке остаётся предыдущая версия.</small>
+<span id="refreshStatus" role="status"></span><button hidden id="tryAgain">Проверить сейчас</button></div>
+<p id="ruPrice">Россия. Минимальные цены в таблице <a href="https://itvse.ru/stati/ceny-na-videokarty/" rel="noreferrer">IT ВСЁ ↗</a>.</p>
+<p id="usPrice">США. Минимальные цены предложений с доставкой из <a href="https://www.gpurestock.com/" rel="noreferrer">GPU Restock ↗</a> без Amazon, округляем вверх до доллара.</p>
+<small>Рынки независимы. Учитывайте налоги и доставку. Введите полную цену целым числом. Свои цены важнее загруженных и действуют до перезагрузки.</small>
+<div class="links"><a href="./gpu-price-history.html">История цен на видеокарты ↗</a></div><div class="bAdd"><label>Добавить или изменить карту<select id="extraCard"></select></label><label>Ваша цена<input type="text" inputmode="numeric" maxlength="12" autocomplete="off" id="offer"></label><button id="addOffer">Учесть цену</button></div>
+<p class="bError" role="alert" id="offerError" hidden>Введите цену от 1 до 999 999 999 без пробелов.</p>
+<span role="status" id="savedPrice"></span><label class="bOnly"><input id="ownOnly" type="checkbox"> Сравнивать только мои цены</label>
+<details><summary>Изменить цены в списке</summary><p>Очистите поле, чтобы исключить карту. Сброс удаляет правки в выбранной валюте.</p><div id="prices"></div>
+<button id="resetPrices">Сбросить цены в этой валюте</button></details>
+<p id="invalid" class="bError" role="alert" hidden>Строки с неверной ценой исключены. Укажите целые числа без пробелов.</p></section>
+<h2>Сравнение по цене и памяти</h2><p class="bExplain">Сначала идут дешёвые карты. При равной цене выше стоит карта с большей памятью. Остаток памяти показан до вычета дополнительного запаса. В расчёте 1 ГБ видеопамяти равен 1 ГиБ.</p><ul id="matches"></ul>
+<h2>Сколько памяти нужно для Qwen3 14B?</h2>
+<p class="bExplain">С весами Q4_K_M и KV-кэшем F16 на 4 096 токенов оценка составляет 10,51 ГиБ, включая 1 ГиБ для других приложений и 0,5 ГиБ для движка. Карта на 12 ГБ оставляет около 1,49 ГиБ. При 16 384 токенах нужно уже 12,38 ГиБ до дополнительного запаса. Попробуйте карту на 16 ГБ или сократите контекст.</p>
+<p class="bExplain">Оценка для одной сессии с полной загрузкой в видеопамять. Перед покупкой проверьте поддержку карты и KV-кэша в движке, блок питания, разъёмы и размеры корпуса. Скорость, наличие и совместимость не проверяются. Для RTX 3050 6 ГБ, RX 9060 XT и RX 9070 открывается общий профиль с тем же объёмом памяти.</p>
+<div class="links"><a href="./rtx-3060-vs-5060-llm.html">RTX 3060 12 ГБ или RTX 5060 8 ГБ для локальных нейросетей?</a><a href="./method.html">Методика</a><a href="./models.html">Что запустится на моём ПК?</a><a href="./windows.html">Проверить скорость на Windows</a></div><div class="fitNav"><strong>Видеокарты · инструкции на английском</strong><a lang="en" href="./en-rtx-3060.html">RTX 3060</a><a lang="en" href="./en-rtx-4060-8gb.html">RTX 4060</a><a lang="en" href="./en-rtx-5060.html">RTX 5060</a><a lang="en" href="./en-rtx-5060-ti.html">RTX 5060 Ti</a><a lang="en" href="./en-rtx-5070.html">RTX 5070</a><a lang="en" href="./en-rtx-4090.html">RTX 4090</a><a lang="en" href="./en-rtx-5090.html">RTX 5090</a></div></div></main>
+<footer><div class="wrap"><span>AI Hardware Optimizer</span><a href="./method.html">Как считаем</a><a href="./guides.html">Инструкции</a><span>Вычисления в браузере</span><a href="./method.html#privacy">Данные сайта</a></div></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBody"><button aria-label="Закрыть" class="square" id="dismiss"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="inside"></div></div></dialog>
+<div role="status" id="toast" hidden></div></body></html>
