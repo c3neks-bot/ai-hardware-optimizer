@@ -12,6 +12,8 @@ Will a local LLM fit on your GPU? Estimate the memory needed for GGUF weights, t
 
 Send a short prompt to a local model, then run `ollama ps` in PowerShell while it replies. If you see **100% CPU**, [check GPU detection on Windows](https://c3neks-bot.github.io/ai-hardware-optimizer/en-ollama-slow-windows.html) before changing layer settings.
 
+If the model is on the GPU but replies still feel slow, [check where Ollama spent the time](https://c3neks-bot.github.io/ai-hardware-optimizer/en-ollama.html#timings). Paste just the timing lines from `--verbose` to compare loading, prompt processing and generation in your browser.
+
 If the GPU works, open **Auto-tune → Get started** in the Windows beta. Compare your baseline with the retest. Keep the original settings if they perform just as well. [Vote on benchmark history after your test](https://c3neks-bot.github.io/ai-hardware-optimizer/en-windows.html#feedback). Voting is optional and public on GitVerse. Keep your logs private.
 
 ## Which GPU fits my budget?
@@ -91,6 +93,8 @@ The app includes no models or engines. It uses local endpoints and does not uplo
 [Подобрать нейросеть под видеокарту](https://c3neks-bot.github.io/ai-hardware-optimizer/models.html) · [Рассчитать VRAM](https://c3neks-bot.github.io/ai-hardware-optimizer/vram.html) · [Подобрать видеокарту по бюджету](https://c3neks-bot.github.io/ai-hardware-optimizer/gpu-budget.html)
 
 Если `ollama ps` показывает **100% CPU**, [проверьте, видит ли Ollama видеокарту](https://c3neks-bot.github.io/ai-hardware-optimizer/ollama-slow-windows.html). Когда карта заработает, откройте «Автонастройка» → «Как начать» и сравните скорость до и после повторной проверки. [После теста можно проголосовать за историю замеров](https://c3neks-bot.github.io/ai-hardware-optimizer/windows.html#feedback). Реакция на GitVerse публичная. Присылать отчёт не нужно.
+
+Если модель уже на GPU, но ответ приходится долго ждать, [посмотрите, на что Ollama тратит время](https://c3neks-bot.github.io/ai-hardware-optimizer/ollama.html#timings). Вставьте только статистику `--verbose`. В браузере появится сравнение времени загрузки модели, обработки запроса и генерации.
 
 **Бесплатная утилита для Windows 10 и 11 x64.** Проверьте скорость локальной модели в Ollama и LM Studio. Если модель не помещается на видеокарте, сравните, как изменится скорость при переносе разного числа слоёв на GPU.
 
