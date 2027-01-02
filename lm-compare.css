@@ -1,0 +1,17 @@
+#lmc-tool{padding:22px 0;margin:20px auto;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+#lmc-tool .lmc-fields{display:grid;grid-template-columns:1.55fr .8fr .95fr .8fr;align-items:end;gap:14px}
+#lmc-tool table{border-collapse:collapse;table-layout:fixed;width:100%;margin:24px 0 0;font-variant-numeric:tabular-nums}
+#lmc-tool td,#lmc-tool th{padding:13px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+#lmc-tool thead th{background:#24272b;color:#fff;font-size:.95rem;font-weight:550}
+#lmc-tool th:first-child{width:22%}
+#lmc-tool td strong{font:600 clamp(1.12rem,3vw,1.45rem)/1.2 var(--font);display:block;letter-spacing:-.03em}
+#lmc-tool td span{display:block;font-size:.89rem;line-height:1.28;margin-top:3px}
+#lmc-tool td.yes{background:#e8f3ec;color:#155738}
+#lmc-tool td.no{background:#fff0e8;color:#8f2d10}
+#lmc-tool td.na{color:#565959}
+#lmc-tool .lmc-share{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#lmc-tool #lmc-link{padding:12px;width:100%;margin-top:12px}
+#lmc-tool #lmc-summary{line-height:1.45;font-weight:550}
+#lmc-tool #lmc-status{font-size:.95rem}
+@media(max-width:790px){#lmc-tool .lmc-fields{grid-template-columns:1.4fr 1fr}}
+@media(max-width:540px){#lmc-tool .lmc-fields{grid-template-columns:1fr 1fr}#lmc-tool .field:first-child,#lmc-tool .field:last-child{grid-column:1/-1}#lmc-tool td,#lmc-tool th{padding:11px 6px}#lmc-tool td span{font-size:.8rem}#lmc-tool thead th{font-size:.85rem}#lmc-tool th:first-child{width:19%}}
