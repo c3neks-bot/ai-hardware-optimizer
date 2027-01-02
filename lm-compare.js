@@ -50,6 +50,12 @@ function init(){
  if(ok)document.getElementById('compare').scrollIntoView();
 }
 for(const k of keys)by(k).addEventListener('change',paint);
+const language=document.getElementById('switchLanguage');
+if(language){
+ const transfer=()=>{language.hash=new URL(link.value).hash};
+ language.addEventListener('pointerdown',transfer);
+ language.addEventListener('click',transfer);
+}
 copy.addEventListener('click',async()=>{
  const href=link.value;
  try{
